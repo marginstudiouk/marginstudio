@@ -55,7 +55,7 @@ Deno.serve(async (req) => {
     return new Response(`Webhook Error: ${err.message}`, { status: 400 });
   }
 
-  if (event.type === "checkout.session.completed" || event.type === "checkout.session.async_payment_succeeded") {
+  if (event.type === "checkout.session.completed") {
     const session = event.data.object as Stripe.Checkout.Session;
     if (session.payment_status !== "paid" && session.payment_status !== "no_payment_required") return new Response("Payment pending", {status:200});
     const { user_id } = session.metadata ?? {};
