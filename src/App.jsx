@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import SiteSeo from "./components/SiteSeo";
 import { Toaster } from "@/components/ui/toaster"
 import { QueryClientProvider } from '@tanstack/react-query'
@@ -11,31 +12,31 @@ import AdminRoute from '@/components/AdminRoute';
 
 import SiteLayout from './components/layout/SiteLayout';
 import Home from './pages/Home';
-import Shop from './pages/Shop';
-import Resources from './pages/Resources';
-import CaseStudy from './pages/CaseStudy';
-import ProductDetail from './pages/ProductDetail';
-import Cart from './pages/Cart';
-import Library from './pages/Library';
-import LegacyService from './pages/LegacyService';
-import AudienceJourney from './pages/AudienceJourney';
+const Shop = lazy(() => import('./pages/Shop'));
+const Resources = lazy(() => import('./pages/Resources'));
+const CaseStudy = lazy(() => import('./pages/CaseStudy'));
+const ProductDetail = lazy(() => import('./pages/ProductDetail'));
+const Cart = lazy(() => import('./pages/Cart'));
+const Library = lazy(() => import('./pages/Library'));
+const LegacyService = lazy(() => import('./pages/LegacyService'));
+const AudienceJourney = lazy(() => import('./pages/AudienceJourney'));
 
-import About from './pages/About';
-import Contact from './pages/Contact';
-import FAQ from './pages/FAQ';
-import LegacyPackage from './pages/LegacyPackage';
+const About = lazy(() => import('./pages/About'));
+const Contact = lazy(() => import('./pages/Contact'));
+const FAQ = lazy(() => import('./pages/FAQ'));
+const LegacyPackage = lazy(() => import('./pages/LegacyPackage'));
 
-import Account from './pages/Account';
-import Journal from './pages/Journal';
-import JournalDetail from './pages/JournalDetail';
-import Admin from './pages/Admin';
-import PrivacyPolicy from './pages/PrivacyPolicy';
-import TermsOfService from './pages/TermsOfService';
-import Login from './pages/Login';
-import Signup from './pages/Signup';
-import ForgotPassword from './pages/ForgotPassword';
-import StudioLogin from './pages/StudioLogin';
-import ResetPassword from './pages/ResetPassword';
+const Account = lazy(() => import('./pages/Account'));
+const Journal = lazy(() => import('./pages/Journal'));
+const JournalDetail = lazy(() => import('./pages/JournalDetail'));
+const Admin = lazy(() => import('./pages/Admin'));
+const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'));
+const TermsOfService = lazy(() => import('./pages/TermsOfService'));
+const Login = lazy(() => import('./pages/Login'));
+const Signup = lazy(() => import('./pages/Signup'));
+const ForgotPassword = lazy(() => import('./pages/ForgotPassword'));
+const StudioLogin = lazy(() => import('./pages/StudioLogin'));
+const ResetPassword = lazy(() => import('./pages/ResetPassword'));
 
 function App() {
   return (
@@ -44,6 +45,7 @@ function App() {
         <QueryClientProvider client={queryClientInstance}>
           <Router>
             <SiteSeo />
+            <Suspense fallback={<div role="status" aria-label="Loading page" />}>
             <Routes>
               <Route element={<SiteLayout />}>
                 {/* Public */}
@@ -86,6 +88,7 @@ function App() {
               </Route>
               <Route path="*" element={<PageNotFound />} />
             </Routes>
+            </Suspense>
           </Router>
           <Toaster />
         </QueryClientProvider>

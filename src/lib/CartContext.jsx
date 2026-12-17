@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, useEffect, useCallback, useMemo } from 'react';
 
-const CartContext = createContext();
+const CartContext = createContext(null);
 const STORAGE_KEY = 'margin_cart';
 
 function readStoredCart() {

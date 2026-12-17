@@ -10,7 +10,7 @@ import {
 } from 'lucide-react';
 import { supabase } from '@/lib/supabaseClient';
 
-function Tool({ label, active, disabled, onClick, children }) {
+function Tool({ label, active = false, disabled = false, onClick, children }) {
   return (
     <button
       type="button"

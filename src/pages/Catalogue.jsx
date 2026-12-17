@@ -64,7 +64,7 @@ export default function Catalogue({ free = false }) {
     </section>
     <section className="margin-split-catalogue-scroll" ref={scroll} aria-label={`${title} catalogue`} tabIndex={0}>
       {isLoading ? <p role="status" className="margin-split-catalogue-state">Loading {title.toLowerCase()}…</p> : isError ? <div className="margin-split-catalogue-state"><p>Unable to load {title.toLowerCase()}.</p><button type="button" onClick={() => refetch()}>Try again</button></div> : !filtered.length ? <p className="margin-split-catalogue-state">{free ? 'No free resources in this category yet. Check back soon.' : 'No products in this category yet.'}</p> : <div className="margin-split-catalogue-grid">
-        {filtered.map(product => <CatalogueItem key={product.id} product={product} free={free} />)}
+        {filtered.map(product => <CatalogueItem key={product.id} product={product} />)}
       </div>}
     </section>
   </div>;

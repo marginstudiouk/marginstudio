@@ -25,7 +25,7 @@ function Lightbox({ images,index,setIndex,onClose }) {
   const dialog=useRef(null);
   useEffect(()=>{const el=dialog.current;if(!el)return;el.showModal();return()=>{if(el.open)el.close();};},[]);
   function move(delta){setIndex(i=>(i+delta+images.length)%images.length);}
-  return <dialog className="margin-case-lightbox" ref={dialog} onCancel={e=>{e.preventDefault();onClose();}} onClick={e=>{if(e.target===e.currentTarget)onClose();}} onKeyDown={e=>{if(e.target.tagName==='VIDEO')return;if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1);}} aria-label="Full screen project gallery">
+  return <dialog className="margin-case-lightbox" ref={dialog} onCancel={e=>{e.preventDefault();onClose();}} onClick={e=>{if(e.target===e.currentTarget)onClose();}} onKeyDown={e=>{if(e.target instanceof HTMLVideoElement)return;if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1);}} aria-label="Full screen project gallery">
     <button type="button" className="margin-case-lightbox-close" onClick={onClose} autoFocus>CLOSE ×</button>
     {isProjectVideo(images[index]) ? <video key={images[index]} src={images[index]} controls playsInline preload="metadata" aria-label={`Project video ${index+1} of ${images.length}`} /> : <img src={images[index]} alt={`Project image ${index+1} of ${images.length}`} />}
     {images.length>1 && <div className="margin-case-lightbox-controls"><button type="button" onClick={()=>move(-1)}>PREVIOUS</button><button type="button" onClick={()=>move(1)}>NEXT</button></div>}
@@ -181,7 +181,7 @@ function ProjectView({project,nextPath}) {
         </div>
         <div className="margin-case-gallery-bottom"><Link to={project.service_type?`/services/${encodeURIComponent(project.service_type)}`:"/authors"}>BACK TO SERVICES</Link>{wide && <button className="margin-case-restore-mobile" type="button" aria-expanded={false} aria-controls="project-information" onClick={()=>setWide(false)}>SHOW DETAILS</button>}</div>
       </section>
-      <section id="project-information" className="margin-case-project-info" aria-hidden={wide} inert={wide?"":undefined}>
+      <section id="project-information" className="margin-case-project-info" aria-hidden={wide} ref={el=>{if(el)el.inert=wide;}}>
         <div className="margin-case-project-title"><h1><span>{project.title}</span></h1>{project.client_name && project.client_name!==project.title && <p>{project.client_name}</p>}</div>
         <div id={`project-copy-${project.id}`} ref={copyRef} className={`margin-case-project-copy${reading?' is-reading':''}`} tabIndex={reading?0:undefined}>
           <div ref={descriptionRef} className="margin-case-project-description"><ReactMarkdown>{caseStudy}</ReactMarkdown><h2>Work with us</h2><p>Tell us about your project and we'll let you know how we can help.</p><Link className="margin-case-contact" to="/contact">Get in touch</Link></div>

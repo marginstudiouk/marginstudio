@@ -46,7 +46,7 @@ export default function Home() {
         onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}
         onFocusCapture={() => setFocused(true)} onBlurCapture={e => { if (!e.currentTarget.contains(e.relatedTarget)) setFocused(false); }}
         onKeyDown={e => { if (e.key === 'Escape') setPaused(p => !p); }}>
-        <div className="margin-split-panels" style={{'--audience-active': active}}>
+        <div className="margin-split-panels" style={/** @type {import('react').CSSProperties} */ ({'--audience-active': active})}>
           {audiences.map((audience, i) => <Link key={audience.name} className={`margin-colour-panel ${audience.tone}`} to={audience.to} tabIndex={reduce || i === active ? 0 : -1} aria-hidden={!reduce && i !== active ? true : undefined}>
             <div className="margin-colour-copy"><h2>{audience.name}</h2><p>{audience.text}</p>
     <span className="margin-audience-pill">

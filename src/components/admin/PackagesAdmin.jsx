@@ -8,6 +8,7 @@ import {Input} from '@/components/ui/input';
 import {Textarea} from '@/components/ui/textarea';
 const blank=()=>({slug:'',name:'',price:'',cadence:'one-off',description:'',includes:[],exclusions:'',timescale:'',note:'',who_for:'',image_url:'',service_slug:'branding',audiences:['authors'],availability:'available',published:false,display_order:0});
 const slugify=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+/** @type {Array<[string, string, boolean?]>} */
 const fields=[['name','Package name'],['slug','URL slug'],['price','Price (e.g. £300 or From £300)'],['cadence','Payment frequency'],['description','Description',true],['includes','Deliverables (one per line)',true],['exclusions','Exclusions',true],['timescale','Timescale'],['who_for','Who it is for',true],['note','Additional information',true],['image_url','Image URL']];
 export default function PackagesAdmin(){
  const {data:rows=[],isLoading,isError,error:loadError,refetch}=usePackages(true);

@@ -103,8 +103,9 @@ function articleSections(html,cover){
  const groups=[];let current=[];let image=cover;
  const flush=()=>{if(!current.length)return;const holder=doc.createElement('div');current.forEach(n=>holder.appendChild(n.cloneNode(true)));const first=holder.querySelector('img[src]');if(first)image=first.getAttribute('src');groups.push({html:holder.innerHTML,image});current=[]};
  // Normal editor output has headings as sibling blocks; unwrap only a single neutral wrapper.
+ /** @type {Element} */
  let root=doc.body;while(root.children.length===1&&root.children[0].matches('div,article,section')&&!root.children[0].attributes.length&&Array.from(root.childNodes).every(n=>n.nodeType===1||!n.textContent.trim()))root=root.children[0];
- Array.from(root.childNodes).forEach(node=>{if(node.nodeType===1&&/^H[1-6]$/.test(node.tagName)&&current.some(n=>n.textContent.trim()||n.nodeType===1)){flush()}current.push(node)});flush();return groups;
+ Array.from(root.childNodes).forEach(node=>{if(node instanceof Element&&/^H[1-6]$/.test(node.tagName)&&current.some(n=>n.textContent.trim()||n.nodeType===1)){flush()}current.push(node)});flush();return groups;
 }
 function JournalReader({post,relatedPosts}){
  const sections=useMemo(()=>articleSections(post.content,post.cover_image_url),[post.content,post.cover_image_url]);
@@ -113,7 +114,7 @@ function JournalReader({post,relatedPosts}){
  const move=i=>{if(i<0||i>=pages.length)return;moved.current=true;setActive(i)};
  useEffect(()=>{if(panels.current[active]){panels.current[active].scrollTop=0;if(moved.current)panels.current[active].focus({preventScroll:true})}},[active]);
  const image=pages[active]?.image;
- return <div className="margin-journal-reader"><section className="margin-reader-image" aria-label="Article imagery">{image&&<img key={image} src={image} alt=""/>}<Link className="margin-reader-back" to="/journal">Back to journal</Link></section><article className="margin-reader-copy"><div className="margin-reader-track" ref={scroll} style={{transform:`translateX(-${active*100}%)`}}>{pages.map((page,i)=><section key={i} ref={el=>panels.current[i]=el} className="margin-reader-page" tabIndex={i===active?0:-1} aria-hidden={i!==active} inert={i!==active?'':undefined}>
+ return <div className="margin-journal-reader"><section className="margin-reader-image" aria-label="Article imagery">{image&&<img key={image} src={image} alt=""/>}<Link className="margin-reader-back" to="/journal">Back to journal</Link></section><article className="margin-reader-copy"><div className="margin-reader-track" ref={scroll} style={{transform:`translateX(-${active*100}%)`}}>{pages.map((page,i)=><section key={i} ref={el=>{panels.current[i]=el;if(el)el.inert=i!==active;}} className="margin-reader-page" tabIndex={i===active?0:-1} aria-hidden={i!==active}>
  {page.intro?<div className="margin-reader-introduction"><h1>{post.title}</h1>{post.excerpt&&<p>{post.excerpt}</p>}<p className="margin-reader-meta">{fmtDate(post.published_date)}{post.author?` / ${post.author}`:''}</p></div>:page.end?<div className="margin-reader-ending">{post.gallery_urls?.length>0&&<div className="margin-reader-extra-images">{post.gallery_urls.map((url,j)=><img key={j} src={url} alt={post.title}/>)}</div>}{post.tags?.length>0&&<p>{post.tags.join(' · ')}</p>}{relatedPosts.length>0&&<section><h2>You might also like</h2>{relatedPosts.map(p=><Link key={p.id} to={`/journal/${p.slug}`} className="margin-reader-related">{p.cover_image_url&&<img src={p.cover_image_url} alt=""/>}<span>{p.title}</span></Link>)}</section>}</div>:<div className="margin-reader-prose" dangerouslySetInnerHTML={{__html:page.html}}/>}
  </section>)}</div><div className="margin-reader-controls"><button type="button" disabled={active===0} onClick={()=>move(active-1)}>Previous</button>{active<pages.length-1?<button type="button" onClick={()=>move(active+1)}>{active===0?'Read article':'Next'}</button>:<Link to="/journal">Back to journal</Link>}</div></article></div>;
 }
