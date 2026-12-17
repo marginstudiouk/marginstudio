@@ -1,6 +1,6 @@
 import './editorial-index.css';
 
-import React from 'react';
+import React,{useState,useEffect,useRef,useMemo} from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { supabase } from '@/lib/supabaseClient';
@@ -95,159 +95,26 @@ export default function JournalDetail() {
     ),
   ].slice(0, 2);
 
-  return (
-    <div className="margin-editorial-page margin-article-page">
-      <div className="margin-editorial-width">
-        <div className="margin-article-layout">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="margin-article-heading"
-          >
-            <div className="flex items-center gap-3 mb-6">
-              <span className="font-mono text-xs tracking-widest uppercase text-primary">
-                {fmtDate(post.published_date)}
-              </span>
-              {post.author && (
-                <span className="font-mono text-xs text-muted-foreground">
-                  / {post.author}
-                </span>
-              )}
-            </div>
+  return <JournalReader key={post.id||slug} post={post} relatedPosts={relatedPosts}/>;
+}
 
-            <h1 className="font-display text-4xl md:text-6xl tracking-wide text-foreground leading-[0.9] mb-6">
-              {post.title}
-            </h1>
-
-            {post.excerpt && (
-              <p className="text-lg font-sans text-muted-foreground leading-relaxed">
-                {post.excerpt}
-              </p>
-            )}
-          </motion.div>
-
-          {post.cover_image_url && (
-            <motion.img
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.6 }}
-              src={post.cover_image_url}
-              alt={post.title}
-              className="margin-article-cover"
-            />
-          )}
-
-          <motion.article
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="margin-article-body prose prose-lg max-w-none font-sans text-foreground
-              [&_p]:text-base
-              [&_p]:text-muted-foreground
-              [&_p]:leading-relaxed
-              [&_p]:mb-6
-              [&_h2]:font-display
-              [&_h2]:text-2xl
-              [&_h2]:text-foreground
-              [&_h2]:mt-10
-              [&_h2]:mb-4
-              [&_h3]:font-sans
-              [&_h3]:text-lg
-              [&_h3]:font-semibold
-              [&_ul]:list-disc
-              [&_ul]:pl-6
-              [&_ol]:list-decimal
-              [&_ol]:pl-6
-              [&_a]:text-primary
-              [&_img]:max-w-full
-              [&_img]:h-auto
-              [&_img]:my-8"
-          >
-            <div
-              dangerouslySetInnerHTML={{
-                __html: post.content || '',
-              }}
-            />
-          </motion.article>
-
-          {post.gallery_urls && post.gallery_urls.length > 0 && (
-            <div className="margin-article-gallery mt-12 grid grid-cols-2 md:grid-cols-3 gap-4">
-              {post.gallery_urls.map((url, i) => (
-                <div
-                  key={i}
-                  className="aspect-square overflow-hidden bg-background "
-                >
-                  <img
-                    src={url}
-                    alt={`${post.title} ${i + 1}`}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-              ))}
-            </div>
-          )}
-
-          {post.tags && post.tags.length > 0 && (
-            <div className="mt-12 flex flex-wrap gap-2">
-              {post.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="font-mono text-xs text-muted-foreground bg-muted px-3 py-1"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-          )}
-
-          {relatedPosts.length > 0 && (
-            <section className="margin-article-related mt-24">
-              <p className="font-mono text-xs tracking-widest uppercase text-muted-foreground mb-8">
-                You might also like
-              </p>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {relatedPosts.map((related) => (
-                  <Link
-                    key={related.id}
-                    to={`/journal/${related.slug}`}
-                    className="group block"
-                  >
-                    {related.cover_image_url && (
-                      <div className="aspect-[4/3] overflow-hidden bg-secondary/50  mb-5">
-                        <img
-                          src={related.cover_image_url}
-                          alt={related.title}
-                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
-                        />
-                      </div>
-                    )}
-
-                    <p className="font-mono text-xs tracking-widest uppercase text-primary mb-3">
-                      {fmtDate(related.published_date)}
-                    </p>
-
-                    <h2 className="font-display text-2xl md:text-3xl tracking-wide text-foreground leading-tight mb-3 group-hover:text-primary transition-colors">
-                      {related.title}
-                    </h2>
-
-                    {related.excerpt && (
-                      <p className="text-sm font-sans text-muted-foreground leading-relaxed mb-4">
-                        {related.excerpt}
-                      </p>
-                    )}
-
-                    <span className="font-mono text-xs tracking-widest uppercase text-primary">
-                      Read article
-                    </span>
-                  </Link>
-                ))}
-              </div>
-            </section>
-          )}
-        </div>
-      </div>
-    </div>
-  );
+// Split at authored headings, without rewriting the article or moving its links.
+function articleSections(html,cover){
+ const doc=new DOMParser().parseFromString(html||'','text/html');
+ const groups=[];let current=[];let image=cover;
+ const flush=()=>{if(!current.length)return;const holder=doc.createElement('div');current.forEach(n=>holder.appendChild(n.cloneNode(true)));const first=holder.querySelector('img[src]');if(first)image=first.getAttribute('src');groups.push({html:holder.innerHTML,image});current=[]};
+ // Normal editor output has headings as sibling blocks; unwrap only a single neutral wrapper.
+ let root=doc.body;while(root.children.length===1&&root.children[0].matches('div,article,section')&&!root.children[0].attributes.length&&Array.from(root.childNodes).every(n=>n.nodeType===1||!n.textContent.trim()))root=root.children[0];
+ Array.from(root.childNodes).forEach(node=>{if(node.nodeType===1&&/^H[1-6]$/.test(node.tagName)&&current.some(n=>n.textContent.trim()||n.nodeType===1)){flush()}current.push(node)});flush();return groups;
+}
+function JournalReader({post,relatedPosts}){
+ const sections=useMemo(()=>articleSections(post.content,post.cover_image_url),[post.content,post.cover_image_url]);
+ const pages=useMemo(()=>[{intro:true,image:post.cover_image_url},...sections,{end:true,image:sections.at(-1)?.image||post.cover_image_url}],[post.cover_image_url,sections]);
+ const [active,setActive]=useState(0);const panels=useRef([]);const scroll=useRef(null);const moved=useRef(false);
+ const move=i=>{if(i<0||i>=pages.length)return;moved.current=true;setActive(i)};
+ useEffect(()=>{if(panels.current[active]){panels.current[active].scrollTop=0;if(moved.current)panels.current[active].focus({preventScroll:true})}},[active]);
+ const image=pages[active]?.image;
+ return <div className="margin-journal-reader"><section className="margin-reader-image" aria-label="Article imagery">{image&&<img key={image} src={image} alt=""/>}<Link className="margin-reader-back" to="/journal">Back to journal</Link></section><article className="margin-reader-copy"><div className="margin-reader-track" ref={scroll} style={{transform:`translateX(-${active*100}%)`}}>{pages.map((page,i)=><section key={i} ref={el=>panels.current[i]=el} className="margin-reader-page" tabIndex={i===active?0:-1} aria-hidden={i!==active} inert={i!==active?'':undefined}>
+ {page.intro?<div className="margin-reader-introduction"><h1>{post.title}</h1>{post.excerpt&&<p>{post.excerpt}</p>}<p className="margin-reader-meta">{fmtDate(post.published_date)}{post.author?` / ${post.author}`:''}</p></div>:page.end?<div className="margin-reader-ending">{post.gallery_urls?.length>0&&<div className="margin-reader-extra-images">{post.gallery_urls.map((url,j)=><img key={j} src={url} alt={post.title}/>)}</div>}{post.tags?.length>0&&<p>{post.tags.join(' · ')}</p>}{relatedPosts.length>0&&<section><h2>You might also like</h2>{relatedPosts.map(p=><Link key={p.id} to={`/journal/${p.slug}`} className="margin-reader-related">{p.cover_image_url&&<img src={p.cover_image_url} alt=""/>}<span>{p.title}</span></Link>)}</section>}</div>:<div className="margin-reader-prose" dangerouslySetInnerHTML={{__html:page.html}}/>}
+ </section>)}</div><div className="margin-reader-controls"><button type="button" disabled={active===0} onClick={()=>move(active-1)}>Previous</button>{active<pages.length-1?<button type="button" onClick={()=>move(active+1)}>{active===0?'Read article':'Next'}</button>:<Link to="/journal">Back to journal</Link>}</div></article></div>;
 }

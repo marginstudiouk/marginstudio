@@ -1,3 +1,4 @@
+import FooterNewsletter from '@/components/layout/FooterNewsletter';
 import './about-contact.css';
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
@@ -89,6 +90,7 @@ export default function Contact() {
 
         {packageSlug&&!submitted&&<div className="mb-8 space-y-2">{selectedPackage&&<><h2 className="font-display text-2xl">{selectedPackage.name}</h2><p>{selectedPackage.price} {selectedPackage.cadence}</p><p>Tell us about your project. We will review your request before confirming availability or arranging payment.</p></>}{!canRequest&&<p role="status">{packagesPending?'Loading package…':'This package is not currently available to request.'}</p>}</div>}
         <a className="studio-contact-email" href="mailto:hello@marginstudio.co.uk">hello@marginstudio.co.uk</a>
+        <div className="margin-contact-newsletter"><FooterNewsletter /></div>
       </section>
       <section className="studio-contact-fields" aria-label="Send an enquiry">
         {submitted ? (

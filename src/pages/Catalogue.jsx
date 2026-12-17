@@ -16,19 +16,11 @@ const intros = {
   resources: "A small library of free tools, templates, and guides for authors. Pop your email in once per download and it'll land in your inbox and unlock instantly.",
 };
 
-function CatalogueItem({ product, free }) {
-  const hasVariants = Array.isArray(product.variants) && product.variants.length > 0;
-  const displayPrice = hasVariants ? Math.min(...product.variants.map(v => Number(v.price) || 0)) : product.price;
-  return <article className="margin-split-catalogue-item">
-    <Link to={`/product/${product.slug}`} className="margin-split-catalogue-link">
-      {product.cover_image_url && <img src={product.cover_image_url} alt={product.name} loading="lazy" className={product.sold_out ? 'is-sold' : undefined} />}
-      <div className="margin-split-catalogue-caption">
-        <h2>{product.name}</h2>
-        {!free && <span>{product.sold_out ? 'Sold out' : `${hasVariants ? 'From ' : ''}£${displayPrice}`}</span>}
-      </div>
-      {product.short_description && <p>{product.short_description}</p>}
-    </Link>
-  </article>;
+function CatalogueItem({ product }) {
+  return <article className="margin-split-catalogue-item"><Link to={`/product/${product.slug}`} className="margin-split-catalogue-link">
+    {product.cover_image_url && <img src={product.cover_image_url} alt="" loading="lazy" />}
+    <h2>{product.name}</h2>
+  </Link></article>;
 }
 
 export default function Catalogue({ free = false }) {

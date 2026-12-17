@@ -1,27 +1,14 @@
 import React from 'react';
-import {Link,useLocation} from 'react-router-dom';
+import {Link} from 'react-router-dom';
 import {Instagram} from 'lucide-react';
-import FooterNewsletter from './FooterNewsletter';
 import './studio-frame.css';
-function ThreadsIcon({ size = 17 }) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      aria-hidden="true"
-    >
-      <path d="M16.81 11.5c-.12-.06-.24-.12-.37-.17-.22-4.09-2.46-6.43-6.22-6.45h-.05c-2.25 0-4.12.96-5.27 2.7l2.07 1.42c.86-1.3 2.21-1.58 3.2-1.58h.03c1.24.01 2.17.37 2.75 1.08.42.51.7 1.17.84 1.98-1.1-.19-2.28-.25-3.54-.18-3.54.2-5.82 2.26-5.67 5.13.08 1.46.81 2.71 2.06 3.52 1.06.68 2.43 1.02 3.84.94 1.86-.1 3.32-.81 4.34-2.1.77-.98 1.26-2.24 1.49-3.83.91.56 1.58 1.29 1.95 2.16.63 1.47.66 3.89-1.31 5.86-1.73 1.72-3.8 2.47-6.94 2.49-3.49-.03-6.14-1.18-7.87-3.42C.55 17.29.09 14.6.37 11.52.75 7.32 2.38 4.57 5.35 2.64 7.55 1.21 10.41.65 13.84.98c3.47.34 5.93 1.47 7.75 3.57 1.71 1.98 2.57 4.5 2.6 7.7h-2.52c-.02-2.58-.68-4.5-1.99-6.01-1.38-1.59-3.32-2.46-6.11-2.73-2.84-.28-5.16.16-6.93 1.31-2.3 1.49-3.54 3.64-3.85 7.05-.25 2.76.14 4.98 1.32 6.6 1.27 1.73 3.35 2.61 6.19 2.63 2.52-.02 4.13-.58 5.43-1.87 1.44-1.43 1.59-3.16 1.12-4.26-.26-.59-.7-1.09-1.3-1.49-.23 1.37-.65 2.47-1.3 3.3-.83 1.06-2 1.64-3.48 1.72-2.2.12-3.63-.85-3.72-2.53-.11-1.93 1.42-3.22 4-3.37 1.39-.08 2.65.03 3.82.34-.06-.88-.25-1.59-.57-2.14-.57-.98-1.58-1.48-3.08-1.49h-.03c-1.73 0-2.91.63-3.84 2.04L3.3 6.14C4.68 4.05 6.91 2.9 9.64 2.9h.06c4.39.03 7.09 2.93 7.34 7.86.15.07.3.14.45.22l-.68.52Z" />
-    </svg>
-  );
-}
+function ThreadsIcon({size=17}) { return <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098c1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015c-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164c1.43 1.783 3.631 2.698 6.54 2.717c2.623-.02 4.358-.631 5.8-2.045c1.647-1.613 1.618-3.593 1.09-4.798c-.31-.71-.873-1.3-1.634-1.75c-.192 1.352-.622 2.446-1.284 3.272c-.886 1.102-2.14 1.704-3.73 1.79c-1.202.065-2.361-.218-3.259-.801c-1.063-.689-1.685-1.74-1.752-2.964c-.065-1.19.408-2.285 1.33-3.082c.88-.76 2.119-1.207 3.583-1.291a14 14 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757c-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32l-1.757-1.18c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388q.163.07.321.142c1.49.7 2.58 1.761 3.154 3.07c.797 1.82.871 4.79-1.548 7.158c-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69q-.362 0-.739.021c-1.836.103-2.98.946-2.916 2.143c.067 1.256 1.452 1.839 2.784 1.767c1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221"/></svg>; }
 
 export default function Footer(){
- const {pathname}=useLocation();
- const newsletterPage=['/journal','/resources'].some(p=>pathname===p||pathname.startsWith(p+'/'));
+
+
  return <footer className="margin-studio-footer">
- {newsletterPage&&<div className="margin-studio-newsletter"><FooterNewsletter/></div>}
+ 
  <div className="margin-studio-legal margin-restored-footer">
  <a href="mailto:hello@marginstudio.co.uk">hello@marginstudio.co.uk</a>
  <div className="margin-studio-footer-group margin-footer-socials"><a href="https://www.instagram.com/margin__studio/" target="_blank" rel="noopener noreferrer" aria-label="Margin Studio on Instagram"><Instagram size={17} strokeWidth={1.8}/></a><a href="https://www.threads.com/@margin__studio" target="_blank" rel="noopener noreferrer" aria-label="Margin Studio on Threads"><ThreadsIcon size={17}/></a></div>
