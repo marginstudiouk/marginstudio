@@ -9,13 +9,18 @@ const desktopQuery='(min-width:761px) and (min-height:541px)';
 const motionQuery='(prefers-reduced-motion: reduce)';
 const order=['editing-proofreading','book-covers','typesetting-layout','publishing-platform-support','campaigns','social-media','email-marketing','branding','websites'];
 const audiences={authors:{title:'Authors',slugs:order},publishers:{title:'Publishers',slugs:order},'bookish-brands':{title:'Bookish brands',slugs:['branding','websites','campaigns','social-media','email-marketing']}};
+const introductions={
+ authors:{heading:'Services for authors',lead:'Creative, marketing and publishing support for independent and traditionally published authors.',copy:"Whether you're preparing a manuscript for publication, launching a new book or building your readership, our services are designed around the work rather than a fixed formula."},
+ publishers:{heading:'Services for publishers',lead:'Creative, marketing and publishing support for independent presses, imprints and publishing houses.',copy:'We work with publishing teams on editorial and book production, cover design, title campaigns, publisher branding and websites. Commission support for individual titles or ongoing work across your list.'},
+ 'bookish-brands':{heading:'Services for bookish brands',lead:'Branding, websites and marketing for businesses in the book industry.',copy:'We bring specialist publishing industry experience to creative and digital projects for bookshops, literary agencies, festivals and publishing platforms, helping you reach readers and develop your business.'}
+};
 const bySlug=new Map(services.map(s=>[s.slug,s]));
 const productPrice=p=>p.sold_out?'Sold out':p.is_free?'Free':Array.isArray(p.variants)&&p.variants.length?'From £'+Math.min(...p.variants.map(v=>Number(v.price)||0)):'£'+p.price;
 export default function AudienceJourney({audience='authors'}){
  const config=audiences[audience];
  const {data:products=[],isError,isLoading}=useQuery({queryKey:['products'],queryFn:async()=>{const {data,error}=await supabase.from('products').select('*').order('created_at',{ascending:false});if(error)throw error;return data||[];},enabled:audience==='authors'});
- useEffect(()=>{const previous=document.title;document.title=`${config.title} | Publishing, design and marketing services | MARGIN Studio`;return()=>{document.title=previous;};},[config.title]);
- const stages=config.slugs.map(slug=>{const s=bySlug.get(slug);return {name:s.name,copy:s.shortDescription,image:s.image,to:`/services/${slug}`,cta:'Explore service'};});
+ useEffect(()=>{const previous=document.title;const meta=document.querySelector('meta[name="description"]');const old=meta?.content;if(meta)meta.content=introductions[audience].lead+" "+introductions[audience].copy;document.title=`${config.title} | Publishing, design and marketing services | MARGIN Studio`;return()=>{document.title=previous;if(meta)meta.content=old||"";};},[config.title,audience]);
+ const stages=config.slugs.map(slug=>{const s=bySlug.get(slug);return {name:s.name,copy:s.shortDescription,image:s.image,to:`/services/${slug}`,cta:'Explore service',service:s};});
  if(audience==='authors'){
   stages.push(...packages.map(p=>({name:p.name,copy:p.description,price:`${p.price} ${p.cadence}`,image:bySlug.get(p.service.slug)?.image,to:`/packages/${p.slug}`,cta:'View package'})));
   stages.push(...products.filter(p=>p.slug&&!p.is_free).map(p=>({name:p.name,copy:p.short_description,price:productPrice(p),image:p.cover_image_url,to:`/product/${p.slug}`,cta:'View product',product:true})));
@@ -23,13 +28,22 @@ export default function AudienceJourney({audience='authors'}){
   if(isLoading||isError||!products.some(p=>!p.is_free)) stages.push({name:'Shop',copy:'Structured systems, kits, and templates built to help authors market their books with clarity and consistency.',to:'/shop',cta:'Browse shop'});
   if(isLoading||isError||!products.some(p=>p.is_free)) stages.push({name:'Resources',copy:'A small library of free tools, templates, and guides for authors.',to:'/resources',cta:'Explore resources'});
  }
- return <Journey key={audience} stages={stages} title={config.title}/>;
+ return <Journey key={audience} stages={stages} title={config.title} intro={introductions[audience]}/>;
 }
-function Journey({stages,title}){
+function Journey({stages:items,title,intro}){
+  const stages=[{name:intro.heading,intro:true},...items];
+  const previews=items.filter(s=>s.service);
+  const [preview,setPreview]=useState(0);
+  const [paused,setPaused]=useState(false);
   const [active,setActive]=useState(0);
   const track=useRef(null);
   const screens=useRef([]);
 
+  useEffect(()=>{
+    if(active!==0||paused||previews.length<2||window.matchMedia(motionQuery).matches)return;
+    const timer=setInterval(()=>setPreview(i=>(i+1)%previews.length),4500);
+    return()=>clearInterval(timer);
+  },[active,paused,previews.length]);
   function goTo(index,focus=false){
     const el=track.current;
     const target=screens.current[index];
@@ -103,20 +117,37 @@ function Journey({stages,title}){
   }
 
   return <div className="studio-frame studio-services rolke-service-journey margin-audience-journey">
-    <h1 className="studio-services-sr">{title} | MARGIN Studio</h1>
+
     <div className="rolke-journey-main">
       <div ref={track} className="rolke-journey-track" tabIndex={0} aria-label={`${title} services. Scroll horizontally or use the keyboard to explore.`} onKeyDown={keyboard}>
         {stages.map((stage,i)=><section key={`${stage.to}-${stage.name}`} ref={el=>{screens.current[i]=el;}} id={`studio-stage-${i}`} className={`rolke-journey-screen${active===i?' is-active':''}`} tabIndex={-1} aria-labelledby={`rolke-journey-title-${i}`}>
-          <div className="rolke-journey-copy-half"><div className="rolke-journey-copy">
-            <h2 id={`rolke-journey-title-${i}`}>{stage.name}</h2><p>{stage.copy}</p>{stage.price&&<p>{stage.price}</p>}
-            <Link className="rolke-journey-cta" to={stage.to}>{stage.cta}</Link>
-          </div></div>
-          <Link className={`rolke-journey-word-half margin-journey-image${stage.product?' is-product':''}`} to={stage.to} aria-label={stage.name}>
-            {stage.image?<img src={stage.image} alt={stage.name} loading={i===0?'eager':'lazy'}/>:<span>{stage.name}</span>}
-          </Link>
-          <div className="rolke-journey-controls"><div className="rolke-journey-stage-nav"><button type="button" disabled={i===0} onClick={()=>goTo(i-1,true)}>PREVIOUS</button><span>{i+1} / {stages.length}</span></div><div className="rolke-journey-next-wrap"><button type="button" onClick={()=>goTo((i+1)%stages.length,true)}>{i===stages.length-1?'BACK TO START':'NEXT'}</button></div></div>
+          {stage.intro?<>
+            <div className="rolke-journey-copy-half"><div className="rolke-journey-copy">
+              <h1 id={`rolke-journey-title-${i}`}>{intro.heading}</h1><p>{intro.lead}</p><p>{intro.copy}</p><Link className="rolke-journey-cta" to="/contact">Get in touch</Link>
+            </div></div>
+            <div className="margin-preview" onMouseEnter={()=>setPaused(true)} onMouseLeave={()=>setPaused(false)} onFocus={()=>setPaused(true)} onBlur={()=>setPaused(false)}>
+              {previews.map((p,j)=><button key={p.name} type="button" className={`margin-preview-slide${j===preview?' is-current':''}`} tabIndex={j===preview?0:-1} aria-hidden={j!==preview} onClick={()=>goTo(stages.indexOf(p),true)}><img src={p.image} alt=""/><span>{p.name}</span></button>)}
+            </div>
+          </>:<>
+            <div className="rolke-journey-copy-half">{stage.service?<ServiceCopy stage={stage} index={i}/>:<div className="rolke-journey-copy">
+              <h2 id={`rolke-journey-title-${i}`}>{stage.name}</h2><p>{stage.copy}</p>{stage.price&&<p>{stage.price}</p>}<Link className="rolke-journey-cta" to={stage.to}>{stage.cta}</Link>
+            </div>}</div>
+            {stage.service?<div className="rolke-journey-word-half margin-journey-image"><img src={stage.image} alt={stage.name}/></div>:<Link className={`rolke-journey-word-half margin-journey-image${stage.product?' is-product':''}`} to={stage.to} aria-label={stage.name}>{stage.image?<img src={stage.image} alt={stage.name} loading="lazy"/>:<span>{stage.name}</span>}</Link>}
+          </>}
+          {i>0&&<button className="margin-journey-prev" type="button" onClick={()=>goTo(i-1,true)}>PREVIOUS</button>}
+          <button className="margin-journey-next" type="button" onClick={()=>goTo((i+1)%stages.length,true)}>{i===stages.length-1?'BACK TO START':'NEXT'}</button>
         </section>)}
       </div>
     </div>
+  </div>;
+}
+
+function ServiceCopy({stage,index}){
+  const detail=useRef(null);
+  const s=stage.service;
+  function explore(){detail.current?.scrollIntoView({block:'start',inline:'nearest',behavior:window.matchMedia(motionQuery).matches?'auto':'smooth'});detail.current?.focus({preventScroll:true});}
+  return <div className="margin-service-copy">
+    <div className="rolke-journey-copy margin-service-introduction"><h2 id={`rolke-journey-title-${index}`}>{stage.name}</h2><p>{stage.copy}</p><button type="button" className="rolke-journey-cta" onClick={explore}>Explore service</button></div>
+    <div ref={detail} tabIndex={-1} className="margin-service-long-copy"><h3>{s.name}</h3><p>{s.overview}</p>{s.process?.map(p=><section key={p.step}><h3>{p.step}</h3><p>{p.detail}</p></section>)}<h3>What you get</h3><p>{s.deliverables?.join(' · ')}</p><Link className="rolke-journey-cta" to="/contact">Get in touch</Link>{s.related&&<Link className="rolke-journey-cta" to={s.related.path}>{s.related.label}</Link>}</div>
   </div>;
 }

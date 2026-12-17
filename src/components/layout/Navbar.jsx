@@ -27,10 +27,11 @@ export default function Navbar() {
   const accountPath = isAuthenticated ? (isAdmin ? '/admin' : '/account') : '/login';
   const accountLabel = isAuthenticated ? (isAdmin ? 'Admin' : 'Account') : 'Sign in';
   return (
-    <header ref={header} className="margin-studio-header">
+    <header ref={header} className={`margin-studio-header${location.pathname==='/'?'':' is-compact'}`}>
       <Link to="/" className="margin-studio-logo" aria-label="MARGIN Studio, home"><span className="margin-studio-wordmark" aria-hidden="true" /></Link>
       <nav id="margin-studio-navigation" className={`margin-studio-navigation${open ? ' is-open' : ''}`} aria-label="Main navigation">
         {links.map(([label, to]) => <Link key={to} to={to} aria-current={location.pathname === to ? 'page' : undefined} onClick={() => setOpen(false)}>{label}</Link>)}
+        {location.pathname!=='/'&&<><Link to={accountPath} onClick={()=>setOpen(false)}>{accountLabel}</Link><Link to="/cart" onClick={()=>setOpen(false)}>Cart{itemCount>0?` (${itemCount})`:''}</Link><Link to="/packages" onClick={()=>setOpen(false)}>Packages</Link><Link to="/faq" onClick={()=>setOpen(false)}>FAQ</Link><Link to="/privacy-policy" onClick={()=>setOpen(false)}>Privacy</Link><Link to="/terms-of-service" onClick={()=>setOpen(false)}>Terms</Link><a href="https://www.instagram.com/margin__studio/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.threads.com/@margin__studio" target="_blank" rel="noopener noreferrer">Threads</a></>}
         {isAuthenticated && <button type="button" onClick={async () => { await signOut(); setOpen(false); navigate('/'); }}>Sign out</button>}
       </nav>
       <div className="margin-studio-controls">
