@@ -1,167 +1,43 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Menu, X, ShoppingBag } from 'lucide-react';
+import { ShoppingBag, UserRound } from 'lucide-react';
 import { useAuth } from '@/lib/AuthContext';
 import { useCart } from '@/lib/CartContext';
+import './studio-frame.css';
 
+// Existing destinations until the Work and audience pages are implemented.
+const links = [ ['Services', '/services'], ['Shop', '/shop'], ['Journal', '/journal'], ['About', '/about'], ['Contact', '/contact'] ];
 export default function Navbar() {
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const { isAuthenticated, isAdmin, signOut } = useAuth();
-  const { itemCount } = useCart();
+  const [open, setOpen] = useState(false);
+  const header = useRef(null);
+  const toggle = useRef(null);
   const location = useLocation();
   const navigate = useNavigate();
-
-  const navLinks = [
-    { label: 'Services', path: '/services' },
-    { label: 'Shop', path: '/shop' },
-    { label: 'Resources', path: '/resources' },
-    { label: 'Packages', path: '/packages' },
-    { label: 'Journal', path: '/journal' },
-  ];
-
-  const isActive = (path) => location.pathname === path;
-
-  const handleSignOut = async () => {
-    await signOut();
-    navigate('/');
-  };
-
-  const accountLabel = isAdmin ? 'Admin' : 'Account';
-  const accountPath = isAdmin ? '/admin' : '/account';
-
+  const { isAuthenticated, isAdmin, signOut } = useAuth();
+  const { itemCount } = useCart();
+  useEffect(() => setOpen(false), [location.pathname]);
+  useEffect(() => {
+    if (!open) return;
+    const outside = e => { if (!header.current?.contains(e.target)) setOpen(false); };
+    const escape = e => { if (e.key === 'Escape') { setOpen(false); toggle.current?.focus(); } };
+    document.addEventListener('pointerdown', outside);
+    document.addEventListener('keydown', escape);
+    return () => { document.removeEventListener('pointerdown', outside); document.removeEventListener('keydown', escape); };
+  }, [open]);
+  const accountPath = isAuthenticated ? (isAdmin ? '/admin' : '/account') : '/login';
+  const accountLabel = isAuthenticated ? (isAdmin ? 'Admin' : 'Account') : 'Sign in';
   return (
-    <header className="sticky top-0 z-50 bg-background/95 backdrop-blur-sm px-6 lg:px-10">
-      <div className="max-w-7xl mx-auto">
-        <div className="flex items-center justify-between h-16">
-          <Link to="/" className="flex items-center">
-            <img
-              src="/images/logo.svg"
-              alt="Margin Studio"
-              className="h-14 w-auto hover:opacity-70 transition-opacity"
-            />
-          </Link>
-
-          <nav className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) => (
-              <Link
-                key={link.path}
-                to={link.path}
-                className={`font-mono text-xs tracking-widest uppercase transition-colors ${
-                  isActive(link.path) ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'
-                }`}
-              >
-                {link.label}
-              </Link>
-            ))}
-          </nav>
-
-          <div className="hidden md:flex items-center gap-5">
-            {isAuthenticated ? (
-              <>
-                <Link
-                  to={accountPath}
-                  className="font-mono text-xs tracking-widest uppercase text-muted-foreground hover:text-foreground transition-colors"
-                >
-                  {accountLabel}
-                </Link>
-                <button
-                  onClick={handleSignOut}
-                  className="font-mono text-xs tracking-widest uppercase text-muted-foreground hover:text-foreground transition-colors"
-                >
-                  Sign out
-                </button>
-              </>
-            ) : (
-              <button
-                onClick={() => navigate('/login')}
-                className="font-mono text-xs tracking-widest uppercase text-muted-foreground hover:text-foreground transition-colors"
-              >
-                Sign in
-              </button>
-            )}
-            <Link
-              to="/cart"
-              className="relative text-muted-foreground hover:text-foreground transition-colors"
-              aria-label="Cart"
-            >
-              <ShoppingBag className="w-4 h-4" />
-              {itemCount > 0 && (
-                <span className="absolute -top-2 -right-2 flex items-center justify-center w-4 h-4 rounded-full bg-primary text-primary-foreground font-mono text-[9px] leading-none">
-                  {itemCount}
-                </span>
-              )}
-            </Link>
-            <Link
-              to="/shop"
-              className="font-mono text-xs tracking-widest uppercase bg-primary text-primary-foreground hover:bg-primary/90 transition-colors px-4 py-2"
-            >
-              Browse shop
-            </Link>
-          </div>
-
-          <div className="flex items-center gap-4 md:hidden">
-            <Link
-              to="/cart"
-              className="relative text-foreground"
-              aria-label="Cart"
-            >
-              <ShoppingBag className="w-5 h-5" />
-              {itemCount > 0 && (
-                <span className="absolute -top-2 -right-2 flex items-center justify-center w-4 h-4 rounded-full bg-primary text-primary-foreground font-mono text-[9px] leading-none">
-                  {itemCount}
-                </span>
-              )}
-            </Link>
-            <button
-              className="text-foreground"
-              onClick={() => setMobileOpen(!mobileOpen)}
-            >
-              {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-            </button>
-          </div>
-        </div>
+    <header ref={header} className="margin-studio-header">
+      <Link to="/" className="margin-studio-logo" aria-label="MARGIN Studio, home"><span className="margin-studio-wordmark" aria-hidden="true" /></Link>
+      <nav id="margin-studio-navigation" className={`margin-studio-navigation${open ? ' is-open' : ''}`} aria-label="Main navigation">
+        {links.map(([label, to]) => <Link key={to} to={to} aria-current={location.pathname === to ? 'page' : undefined} onClick={() => setOpen(false)}>{label}</Link>)}
+        {isAuthenticated && <button type="button" onClick={async () => { await signOut(); setOpen(false); navigate('/'); }}>Sign out</button>}
+      </nav>
+      <div className="margin-studio-controls">
+        <Link to={accountPath} aria-label={accountLabel} title={accountLabel}><UserRound size={18} strokeWidth={1.5} /></Link>
+        <Link to="/cart" className="margin-studio-cart" aria-label={`Cart, ${itemCount} items`}><ShoppingBag size={18} strokeWidth={1.5}/>{itemCount > 0 && <span>{itemCount}</span>}</Link>
+        <button ref={toggle} type="button" className="margin-studio-menu-toggle" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} aria-controls="margin-studio-navigation" onClick={() => setOpen(v => !v)}><span/><span/><span/></button>
       </div>
-
-      {mobileOpen && (
-        <div className="md:hidden border-t border-border bg-background -mx-6 lg:-mx-10 px-6 py-6 space-y-5">
-          {navLinks.map((link) => (
-            <Link
-              key={link.path}
-              to={link.path}
-              className="block font-mono text-xs tracking-widest uppercase text-muted-foreground hover:text-foreground"
-              onClick={() => setMobileOpen(false)}
-            >
-              {link.label}
-            </Link>
-          ))}
-          <div className="pt-5 border-t border-border space-y-4">
-            {isAuthenticated ? (
-              <>
-                <Link
-                  to={accountPath}
-                  className="block font-mono text-xs tracking-widest uppercase text-muted-foreground"
-                  onClick={() => setMobileOpen(false)}
-                >
-                  {accountLabel}
-                </Link>
-                <button
-                  className="block font-mono text-xs tracking-widest uppercase text-muted-foreground"
-                  onClick={() => { setMobileOpen(false); handleSignOut(); }}
-                >
-                  Sign out
-                </button>
-              </>
-            ) : (
-              <button
-                className="block font-mono text-xs tracking-widest uppercase text-muted-foreground"
-                onClick={() => navigate('/login')}
-              >
-                Sign in
-              </button>
-            )}
-          </div>
-        </div>
-      )}
     </header>
   );
 }
