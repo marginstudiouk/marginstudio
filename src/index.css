@@ -1,5 +1,5 @@
-@import url('https://api.fontshare.com/v2/css?f[]=general-sans@300,400,500,600,700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400..700&family=Karla:ital,wght@0,200..800;1,200..800&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap');
+
 
 @tailwind base;
 @tailwind components;
@@ -7,58 +7,69 @@
 
 @layer base {
   :root {
-    --font-display: 'General Sans', -apple-system, sans-serif;
-    --font-sans: 'General Sans', -apple-system, sans-serif;
-    --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+
+    /* MARGIN brand system */
+    --studio-paper: #F8F7F4;
+    --studio-ink: #191918;
+    --studio-indigo: #302B80;
+    --studio-citron: #D6DA72;
+    --studio-display: 'Newsreader', Georgia, serif;
+    --studio-body: 'Karla', Arial, sans-serif;
+    --studio-mono: 'JetBrains Mono', monospace;
+    --studio-gutter: 2.5vw;
+
+    --font-display: 'Newsreader', Georgia, serif;
+    --font-sans: 'Karla', Arial, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
 
     /* Light base palette */
-    --background: 0 0% 100%;
-    --foreground: 204 36% 6%;
-    --card: 0 0% 98%;
-    --card-foreground: 204 36% 6%;
-    --popover: 0 0% 98%;
-    --popover-foreground: 204 36% 6%;
+    --background: 45.0000 22.2222% 96.4706%;
+    --foreground: 60.0000 2.0408% 9.6078%;
+    --card: 0.0000 0.0000% 100.0000%;
+    --card-foreground: 60.0000 2.0408% 9.6078%;
+    --popover: 45.0000 22.2222% 96.4706%;
+    --popover-foreground: 60.0000 2.0408% 9.6078%;
 
     /* Indigo primary */
-    --primary: 228 55% 43%;
-    --primary-foreground: 210 40% 96%;
+    --primary: 243.5294 49.7076% 33.5294%;
+    --primary-foreground: 45.0000 22.2222% 96.4706%;
 
-    /* Light blue secondary */
-    --secondary: 215 80% 90%;
-    --secondary-foreground: 204 36% 6%;
+    /* Muted citron secondary */
+    --secondary: 62.3077 58.4270% 65.0980%;
+    --secondary-foreground: 60.0000 2.0408% 9.6078%;
 
-    --muted: 38 28% 97%;
-    --muted-foreground: 204 36% 24%;
+    --muted: 50.0000 14.2857% 91.7647%;
+    --muted-foreground: 60.0000 3.6585% 32.1569%;
 
-    --accent: 228 55% 43%;
-    --accent-foreground: 210 40% 96%;
+    --accent: 243.5294 49.7076% 33.5294%;
+    --accent-foreground: 45.0000 22.2222% 96.4706%;
 
     --destructive: 0 62.8% 50%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 210 20% 85%;
-    --input: 210 20% 82%;
-    --ring: 228 55% 43%;
+    --border: 45.0000 8.6957% 81.9608%;
+    --input: 45.0000 8.6957% 81.9608%;
+    --ring: 243.5294 49.7076% 33.5294%;
 
     /* Gold highlight */
     --gold: 42 85% 58%;
 
-    --chart-1: 228 55% 43%;
-    --chart-2: 215 80% 70%;
+    --chart-1: 243.5294 49.7076% 33.5294%;
+    --chart-2: 62.3077 58.4270% 65.0980%;
     --chart-3: 42 85% 58%;
     --chart-4: 280 65% 60%;
     --chart-5: 340 75% 55%;
 
     --radius: 0.125rem;
 
-    --sidebar-background: 0 0% 100%;
-    --sidebar-foreground: 204 36% 6%;
-    --sidebar-primary: 228 55% 43%;
-    --sidebar-primary-foreground: 210 40% 96%;
-    --sidebar-accent: 38 28% 97%;
-    --sidebar-accent-foreground: 204 36% 6%;
-    --sidebar-border: 204 20% 88%;
-    --sidebar-ring: 228 55% 43%;
+    --sidebar-background: 45.0000 22.2222% 96.4706%;
+    --sidebar-foreground: 60.0000 2.0408% 9.6078%;
+    --sidebar-primary: 243.5294 49.7076% 33.5294%;
+    --sidebar-primary-foreground: 45.0000 22.2222% 96.4706%;
+    --sidebar-accent: 50.0000 14.2857% 91.7647%;
+    --sidebar-accent-foreground: 60.0000 2.0408% 9.6078%;
+    --sidebar-border: 45.0000 8.6957% 81.9608%;
+    --sidebar-ring: 243.5294 49.7076% 33.5294%;
   }
 }
 
