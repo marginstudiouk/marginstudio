@@ -1,3 +1,4 @@
+import './editorial-index.css';
 
 import React from 'react';
 import { Link, useParams } from 'react-router-dom';
@@ -66,7 +67,7 @@ export default function JournalDetail() {
         </p>
         <Link
           to="/journal"
-          className="font-mono text-xs tracking-widest uppercase text-primary border-b border-primary pb-0.5"
+          className="font-mono text-xs tracking-widest uppercase text-primary "
         >
           Back to journal
         </Link>
@@ -95,14 +96,14 @@ export default function JournalDetail() {
   ].slice(0, 2);
 
   return (
-    <div className="px-6 lg:px-10 py-16 md:py-24">
-      <div className="max-w-7xl mx-auto">
-        <div className="max-w-4xl mx-auto">
+    <div className="margin-editorial-page margin-article-page">
+      <div className="margin-editorial-width">
+        <div className="margin-article-layout">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="mb-12"
+            className="margin-article-heading"
           >
             <div className="flex items-center gap-3 mb-6">
               <span className="font-mono text-xs tracking-widest uppercase text-primary">
@@ -133,7 +134,7 @@ export default function JournalDetail() {
               transition={{ duration: 0.6 }}
               src={post.cover_image_url}
               alt={post.title}
-              className="w-full h-auto mb-12 rounded-[8px]"
+              className="margin-article-cover"
             />
           )}
 
@@ -141,7 +142,7 @@ export default function JournalDetail() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="prose prose-lg max-w-none font-sans text-foreground
+            className="margin-article-body prose prose-lg max-w-none font-sans text-foreground
               [&_p]:text-base
               [&_p]:text-muted-foreground
               [&_p]:leading-relaxed
@@ -159,7 +160,6 @@ export default function JournalDetail() {
               [&_ol]:list-decimal
               [&_ol]:pl-6
               [&_a]:text-primary
-              [&_a]:underline
               [&_img]:max-w-full
               [&_img]:h-auto
               [&_img]:my-8"
@@ -172,11 +172,11 @@ export default function JournalDetail() {
           </motion.article>
 
           {post.gallery_urls && post.gallery_urls.length > 0 && (
-            <div className="mt-12 grid grid-cols-2 md:grid-cols-3 gap-4">
+            <div className="margin-article-gallery mt-12 grid grid-cols-2 md:grid-cols-3 gap-4">
               {post.gallery_urls.map((url, i) => (
                 <div
                   key={i}
-                  className="aspect-square overflow-hidden bg-background rounded-[8px]"
+                  className="aspect-square overflow-hidden bg-background "
                 >
                   <img
                     src={url}
@@ -202,7 +202,7 @@ export default function JournalDetail() {
           )}
 
           {relatedPosts.length > 0 && (
-            <section className="mt-24">
+            <section className="margin-article-related mt-24">
               <p className="font-mono text-xs tracking-widest uppercase text-muted-foreground mb-8">
                 You might also like
               </p>
@@ -215,7 +215,7 @@ export default function JournalDetail() {
                     className="group block"
                   >
                     {related.cover_image_url && (
-                      <div className="aspect-[4/3] overflow-hidden bg-secondary/50 rounded-[8px] mb-5">
+                      <div className="aspect-[4/3] overflow-hidden bg-secondary/50  mb-5">
                         <img
                           src={related.cover_image_url}
                           alt={related.title}

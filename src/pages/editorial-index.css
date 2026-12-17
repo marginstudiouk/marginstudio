@@ -1,0 +1,42 @@
+/* Shared browsing architecture; Rolke studio gutter, with existing MARGIN content. */
+.margin-editorial-page {
+  width:100%; min-width:0; box-sizing:border-box;
+  padding:clamp(36px,5vw,76px) var(--studio-gutter,2.5vw) clamp(48px,6vw,96px);
+  color:var(--studio-indigo,#302B80);
+}
+.margin-editorial-width {width:100%;max-width:none;margin:0;}
+.margin-editorial-heading {margin:0 0 clamp(28px,3vw,44px);}
+.margin-editorial-heading h1,.margin-article-heading h1 {color:inherit;font-weight:400;letter-spacing:-.035em;line-height:1.06;}
+.margin-editorial-heading p {max-width:72ch;}
+.margin-editorial-page a {text-decoration:none;}
+.margin-editorial-page a:focus-visible {outline:2px solid currentColor;outline-offset:4px;}
+.margin-catalogue-grid {column-count:5;column-gap:clamp(14px,1.6vw,28px);}
+.margin-catalogue-grid > * {break-inside:avoid;display:inline-block;width:100%;vertical-align:top;margin:0 0 28px;}
+.margin-catalogue-grid .aspect-\[4\/3\] {aspect-ratio:auto;border-radius:0;margin-bottom:12px;}
+.margin-catalogue-grid .aspect-\[4\/3\]:not(:has(img)) {min-height:140px;}
+.margin-catalogue-grid img {display:block;width:100%;height:auto;object-fit:contain;}
+.margin-catalogue-grid h3 {font-size:14px;line-height:1.35;}
+.margin-catalogue-grid p {font-size:13px;line-height:1.5;}
+.margin-catalogue-grid .group-hover\:opacity-100 {display:none;}
+.margin-catalogue-grid .absolute.top-3.left-3 {display:none;}
+.margin-journal-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,48px) clamp(16px,2vw,32px);align-items:start;}
+.margin-journal-entry {min-width:0;margin:0;}
+.margin-journal-entry:first-child {grid-column:span 2;}
+.margin-journal-entry h3 {color:inherit;font-weight:400;letter-spacing:-.035em;line-height:1.15;}
+.margin-journal-entry:first-child h3 {font-size:clamp(24px,3vw,42px);}
+.margin-journal-entry img {width:100%;height:auto;display:block;}
+.margin-article-layout {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,3vw,48px);align-items:start;}
+.margin-article-heading {min-width:0;align-self:center;}
+.margin-article-cover {display:block;width:100%;height:auto;border-radius:0;}
+.margin-article-body {grid-column:1/-1;max-width:min(100%,100ch);width:100%;margin:0;color:inherit;overflow-wrap:anywhere;}
+.margin-article-body :is(p,li) {font-size:clamp(16px,1.2vw,19px);line-height:1.65;}
+.margin-article-body a {text-decoration:none;font-weight:600;}
+.margin-article-body a:hover {color:var(--studio-ink,#191918);}
+.margin-article-body img {max-width:100%;height:auto;}
+.margin-article-layout > :not(.margin-article-heading):not(.margin-article-cover):not(.margin-article-body) {grid-column:1/-1;}
+.margin-article-layout:not(:has(.margin-article-cover)) .margin-article-heading {grid-column:1/-1;}
+.margin-article-related {margin-top:clamp(32px,4vw,64px);}
+@media(max-width:1279px){.margin-catalogue-grid{column-count:4;}}
+@media(max-width:1023px){.margin-editorial-page{padding-inline:5vw;}.margin-catalogue-grid{column-count:3;}.margin-journal-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:760px){.margin-catalogue-grid{column-count:2;}.margin-article-layout{grid-template-columns:minmax(0,1fr);}.margin-journal-grid{grid-template-columns:minmax(0,1fr);}.margin-journal-entry:first-child{grid-column:auto;}}
+@media(max-width:360px){.margin-catalogue-grid{column-count:1;}}

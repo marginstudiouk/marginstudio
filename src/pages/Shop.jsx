@@ -1,3 +1,4 @@
+import './editorial-index.css';
 import React, { useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { supabase } from '@/lib/supabaseClient';
@@ -37,14 +38,14 @@ export default function Shop() {
     : paidProducts.filter(p => p.category === activeCategory);
 
   return (
-    <div className="px-6 lg:px-10 py-16 md:py-24">
-      <div className="w-full mx-auto">
+    <div className="margin-editorial-page margin-shop-page">
+      <div className="margin-editorial-width">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="mb-10 relative"
+          className="margin-editorial-heading"
         >
           <h1 className="font-display text-6xl md:text-8xl tracking-wide text-foreground mb-4 leading-[0.9]">
             Shop
@@ -73,7 +74,7 @@ export default function Shop() {
 
         {/* Grid */}
         {isLoading ? (
-          <div className="columns-2 md:columns-3 lg:columns-4 xl:columns-5 gap-5 margin-shop-grid">
+          <div className="margin-catalogue-grid">
             {[1, 2, 3].map(i => (
               <div key={i} className="animate-pulse">
                 <div className="aspect-[4/3] bg-secondary/50 mb-5 rounded-[8px]" />
@@ -89,9 +90,9 @@ export default function Shop() {
             </p>
           </div>
         ) : (
-          <div className="columns-2 md:columns-3 lg:columns-4 xl:columns-5 gap-5 margin-shop-grid">
+          <div className="margin-catalogue-grid">
             {filteredProducts.map((product, i) => (
-              <div key={product.id} className="break-inside-avoid mb-8">
+              <div key={product.id} className="margin-catalogue-item">
       <ProductCard product={product} index={i} />
     </div>
             ))}

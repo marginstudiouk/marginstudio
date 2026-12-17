@@ -1,3 +1,4 @@
+import './editorial-index.css';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -15,13 +16,13 @@ export default function Journal() {
   });
 
   return (
-    <div className="px-6 lg:px-10 py-16 md:py-24">
-      <div className="max-w-7xl mx-auto">
+    <div className="margin-editorial-page margin-journal-page">
+      <div className="margin-editorial-width">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="mb-16 max-w-2xl"
+          className="margin-editorial-heading"
         >
           <h1 className="font-display text-5xl md:text-7xl tracking-wide text-foreground leading-[0.9] mb-6">
             Journal
@@ -32,7 +33,7 @@ export default function Journal() {
         </motion.div>
 
         {isLoading ? (
-          <div className="columns-1 md:columns-2 lg:columns-3 gap-6 [column-fill:_balance]">
+          <div className="margin-journal-grid">
             {[0, 1, 2, 3, 4, 5].map((i) => (
               <div key={i} className="break-inside-avoid mb-6 bg-secondary/50 animate-pulse" style={{ height: `${200 + (i % 3) * 80}px` }} />
             ))}
@@ -42,7 +43,7 @@ export default function Journal() {
             <p className="font-mono text-xs tracking-widest uppercase text-muted-foreground">No posts yet.</p>
           </div>
         ) : (
-          <div className="columns-1 md:columns-2 lg:columns-3 gap-6 [column-fill:_balance]">
+          <div className="margin-journal-grid">
             {posts.map((post, i) => (
               <motion.div
                 key={post.id}
@@ -50,23 +51,23 @@ export default function Journal() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.45, delay: (i % 3) * 0.05 }}
-                className="break-inside-avoid mb-6"
+                className="margin-journal-entry"
               >
                 <Link to={`/journal/${post.slug}`} className="group block">
                   {post.cover_image_url ? (
-                    <div className="overflow-hidden bg-secondary/50 rounded-[8px]">
+                    <div className="overflow-hidden bg-secondary/50 ">
                       <img
                         src={post.cover_image_url}
                         alt={post.title}
-                        className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105"
+                        className="w-full h-auto object-cover" loading="lazy"
                       />
                     </div>
                   ) : (
-                    <div className="aspect-[4/3] bg-secondary/50 flex items-center justify-center p-8 rounded-[8px]">
-                      <span className="font-display text-2xl uppercase tracking-wide text-muted-foreground/60 text-center">{post.title}</span>
+                    <div className="aspect-[4/3] bg-secondary/50 flex items-center justify-center p-8 ">
+                      <span className="font-display text-2xl text-muted-foreground/60 text-center">{post.title}</span>
                     </div>
                   )}
-                  <h3 className="font-display text-xl md:text-2xl uppercase tracking-wide text-foreground group-hover:text-primary transition-colors mt-4 leading-none">
+                  <h3 className="font-display text-xl md:text-2xl text-foreground group-hover:text-primary transition-colors mt-4 leading-none">
                     {post.title}
                   </h3>
                 </Link>

@@ -1,3 +1,4 @@
+import './editorial-index.css';
 import React from 'react';
 import { supabase } from '@/lib/supabaseClient';
 import { useQuery } from '@tanstack/react-query';
@@ -19,13 +20,13 @@ export default function Resources() {
   });
 
   return (
-    <div className="px-6 lg:px-10 py-16 md:py-24">
-      <div className="max-w-7xl mx-auto">
+    <div className="margin-editorial-page margin-resources-page">
+      <div className="margin-editorial-width">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="mb-16"
+          className="margin-editorial-heading"
         >
           <h1 className="font-display text-6xl md:text-8xl tracking-wide text-foreground mb-4 leading-[0.9]">
             Resources
@@ -36,7 +37,7 @@ export default function Resources() {
         </motion.div>
 
         {isLoading ? (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
+          <div className="margin-catalogue-grid">
             {[1, 2, 3].map((i) => (
               <div key={i} className="animate-pulse">
                 <div className="aspect-[4/3] bg-secondary/50 mb-5 rounded-[8px]" />
@@ -52,9 +53,9 @@ export default function Resources() {
             </p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
+          <div className="margin-catalogue-grid">
             {products.map((product, i) => (
-              <ResourceCard key={product.id} product={product} index={i} />
+              <div key={product.id} className="margin-catalogue-item"><ResourceCard product={product} index={i} /></div>
             ))}
           </div>
         )}
