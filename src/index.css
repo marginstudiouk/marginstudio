@@ -133,3 +133,34 @@ h1, h2, h3, h4,
     font-kerning: normal;
     letter-spacing: -0.035em;
 }
+
+
+/* Shop masonry layout */
+.margin-shop-grid .aspect-\[4\/3\] {
+    aspect-ratio: auto;
+    border-radius: 0;
+    margin-bottom: 12px;
+}
+
+.margin-shop-grid img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.margin-shop-grid a {
+    text-decoration: none;
+}
+
+.margin-shop-grid h3 {
+    font-size: 14px;
+}
+
+.margin-shop-grid p {
+    font-size: 13px;
+}
+
+.margin-shop-grid .group-hover\:opacity-100 {
+    display: none;
+}

@@ -38,13 +38,13 @@ export default function Shop() {
 
   return (
     <div className="px-6 lg:px-10 py-16 md:py-24">
-      <div className="max-w-7xl mx-auto">
+      <div className="w-full mx-auto">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="mb-16 relative"
+          className="mb-10 relative"
         >
           <h1 className="font-display text-6xl md:text-8xl tracking-wide text-foreground mb-4 leading-[0.9]">
             Shop
@@ -55,7 +55,7 @@ export default function Shop() {
         </motion.div>
 
         {/* Filter bar */}
-        <div className="flex flex-wrap gap-1 mb-14 border-b border-border pb-6">
+        <div className="flex flex-wrap gap-1 mb-8 border-b border-border pb-6">
           {categories.map((cat) => (
             <button
               key={cat.value}
@@ -73,7 +73,7 @@ export default function Shop() {
 
         {/* Grid */}
         {isLoading ? (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
+          <div className="columns-2 md:columns-3 lg:columns-4 xl:columns-5 gap-5 margin-shop-grid">
             {[1, 2, 3].map(i => (
               <div key={i} className="animate-pulse">
                 <div className="aspect-[4/3] bg-secondary/50 mb-5 rounded-[8px]" />
@@ -89,9 +89,11 @@ export default function Shop() {
             </p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
+          <div className="columns-2 md:columns-3 lg:columns-4 xl:columns-5 gap-5 margin-shop-grid">
             {filteredProducts.map((product, i) => (
-              <ProductCard key={product.id} product={product} index={i} />
+              <div key={product.id} className="break-inside-avoid mb-8">
+      <ProductCard product={product} index={i} />
+    </div>
             ))}
           </div>
         )}
