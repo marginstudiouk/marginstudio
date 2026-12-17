@@ -1,5 +1,6 @@
 import {useEffect,useRef,useState} from 'react';
-import {Link} from 'react-router-dom';
+import {Link,useLocation} from 'react-router-dom';
+import ServiceExamples from '@/components/case-studies/ServiceExamples';
 import {useQuery} from '@tanstack/react-query';
 import {supabase} from '@/lib/supabaseClient';
 import {services} from '@/lib/servicesData';
@@ -33,6 +34,7 @@ export default function AudienceJourney({audience='authors'}){
 function Journey({stages:items,title,intro}){
   const stages=[{name:intro.heading,intro:true},...items];
   const previews=items.filter(s=>s.service);
+  const {search}=useLocation();
   const [preview,setPreview]=useState(0);
   const [paused,setPaused]=useState(false);
   const [active,setActive]=useState(0);
@@ -107,6 +109,21 @@ function Journey({stages:items,title,intro}){
     };
   },[stages.length]);
 
+  useEffect(()=>{
+    const slug=new URLSearchParams(search).get('service');
+    if(!slug)return;
+    const index=stages.findIndex(stage=>stage.service?.slug===slug);
+    if(index<0)return;
+    const frame=requestAnimationFrame(()=>{
+      const el=track.current,target=screens.current[index];
+      if(!el||!target)return;
+      if(window.matchMedia(desktopQuery).matches)el.scrollTo({left:index*el.clientWidth,behavior:'instant'});
+      else target.scrollIntoView({block:'start',behavior:'instant'});
+      setActive(index);
+    });
+    return()=>cancelAnimationFrame(frame);
+  },[search]);
+
   function keyboard(event){
     if(!window.matchMedia(desktopQuery).matches)return;
     if(event.target!==event.currentTarget && !event.target.matches('.rolke-journey-screen'))return;
@@ -132,7 +149,7 @@ function Journey({stages:items,title,intro}){
             <div className="rolke-journey-copy-half">{stage.service?<ServiceCopy stage={stage} index={i}/>:<div className="rolke-journey-copy">
               <h2 id={`rolke-journey-title-${i}`}>{stage.name}</h2><p>{stage.copy}</p>{stage.price&&<p>{stage.price}</p>}<Link className="rolke-journey-cta" to={stage.to}>{stage.cta}</Link>
             </div>}</div>
-            {stage.service?<div className="rolke-journey-word-half margin-journey-image"><img src={stage.image} alt={stage.name}/></div>:<Link className={`rolke-journey-word-half margin-journey-image${stage.product?' is-product':''}`} to={stage.to} aria-label={stage.name}>{stage.image?<img src={stage.image} alt={stage.name} loading="lazy"/>:<span>{stage.name}</span>}</Link>}
+            {stage.service?<ServiceExamples service={stage.service}/>:<Link className={`rolke-journey-word-half margin-journey-image${stage.product?' is-product':''}`} to={stage.to} aria-label={stage.name}>{stage.image?<img src={stage.image} alt={stage.name} loading="lazy"/>:<span>{stage.name}</span>}</Link>}
           </>}
           {i>0&&<button className="margin-journey-prev" type="button" onClick={()=>goTo(i-1,true)}>PREVIOUS</button>}
           <button className="margin-journey-next" type="button" onClick={()=>goTo((i+1)%stages.length,true)}>{i===stages.length-1?'BACK TO START':'NEXT'}</button>

@@ -47,3 +47,8 @@
 .margin-studio-header.is-compact .margin-studio-controls>a{display:none;}
 .margin-studio-navigation a,.margin-studio-navigation a:hover{text-decoration:none!important;}
 .margin-studio-footer .margin-studio-legal{background:var(--studio-paper);color:var(--studio-ink);}
+/* Restored compact legal and social footer */
+.margin-restored-footer{background:var(--studio-paper);color:var(--studio-ink);gap:8px 16px;}
+.margin-restored-footer a{text-decoration:none!important;}
+.margin-footer-socials{align-items:center;}
+.margin-footer-socials a{display:flex;align-items:center;}

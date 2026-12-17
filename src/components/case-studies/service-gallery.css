@@ -1,0 +1,16 @@
+.portfolio-gallery-panel { display:block; height:100%; }
+.portfolio-gallery-scroll { position:absolute; inset:0; display:flex; flex-direction:row; width:100%; height:100%; min-height:0; overflow-x:auto; overflow-y:hidden; scrollbar-width:none; scroll-snap-type:x mandatory; overscroll-behavior-x:contain; touch-action:pan-x pan-y; }
+.portfolio-gallery-slide { flex:0 0 100%; min-width:0; min-height:100%; height:100%; width:100%; padding:10% 10% 10%; display:flex; align-items:center; justify-content:center; gap:12px; scroll-snap-align:start; }
+.portfolio-gallery-slide button { background:none; border:0; padding:0; width:100%; height:100%; max-width:100%; max-height:100%; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+.portfolio-gallery-slide img { display:block; width:100%; height:100%; max-width:100%; max-height:100%; object-fit:contain; transition:transform .5s ease; }
+.portfolio-gallery-slide video {display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;}
+.service-gallery-panel .portfolio-gallery-slide{position:relative;}
+.service-gallery-panel .service-gallery-link{display:flex;align-items:center;justify-content:center;width:100%;height:100%;min-width:0;overflow:hidden;}
+.service-gallery-panel .service-gallery-caption{position:absolute;right:5.5%;bottom:4.5%;max-width:89%;text-align:right;font:400 12px/1.3 var(--studio-mono);}
+.service-gallery-panel .service-gallery-link:focus-visible{outline-offset:-3px;}
+.service-gallery-panel{position:relative;min-width:0;min-height:0;height:100%;overflow:hidden;background:var(--studio-paper);color:var(--studio-indigo);}
+.service-gallery-panel .portfolio-gallery-scroll::-webkit-scrollbar{display:none;}
+.service-gallery-panel .service-gallery-link{text-decoration:none!important;}
+.service-gallery-panel .service-gallery-caption{color:var(--studio-indigo);}
+@media(max-width:760px),(max-height:540px){.service-gallery-panel{height:55dvh;min-height:55dvh;}.service-gallery-panel .portfolio-gallery-slide{padding:55px 5vw;}}
+@media(prefers-reduced-motion:reduce){.service-gallery-panel img{transition:none!important;}}
