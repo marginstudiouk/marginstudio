@@ -1,3 +1,4 @@
+import "./commercial-pages.css";
 import React, { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -33,25 +34,27 @@ export default function Login() {
   };
 
   return (
-    <div className="px-6 lg:px-10 py-16 md:py-24">
-      <div className="max-w-sm mx-auto">
+    <div className="margin-commerce margin-commerce-auth">
+      <section className="margin-commerce-intro"><div className="margin-commerce-centre">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="mb-10">
           <h1 className="font-display text-4xl md:text-5xl tracking-wide text-foreground leading-[0.9] mb-2">Sign in</h1>
         </motion.div>
+      </div></section>
+      <section className="margin-commerce-content"><div className="margin-commerce-form">
 
         <form onSubmit={handleSubmit} className="space-y-5">
           {error && <p className="text-sm font-sans text-destructive">{error}</p>}
 
           <div>
-            <label className={labelClass}>Email</label>
-            <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className={inputClass} />
+            <label htmlFor="margin-email" className={labelClass}>Email</label>
+            <input id="margin-email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className={inputClass} />
           </div>
           <div>
             <div className="flex items-center justify-between mb-2">
-              <label className={labelClass + ' mb-0'}>Password</label>
+              <label htmlFor="margin-password" className={labelClass + ' mb-0'}>Password</label>
               <Link to="/forgot-password" className="font-mono text-xs text-primary hover:underline">Forgot?</Link>
             </div>
-            <input type="password" required value={password} onChange={(e) => setPassword(e.target.value)} className={inputClass} />
+            <input id="margin-password" type="password" required value={password} onChange={(e) => setPassword(e.target.value)} className={inputClass} />
           </div>
 
           <button
@@ -67,7 +70,7 @@ export default function Login() {
           New here?{' '}
           <Link to="/signup" className="text-primary hover:underline">Create an account</Link>
         </p>
-      </div>
+      </div></section>
     </div>
   );
 }

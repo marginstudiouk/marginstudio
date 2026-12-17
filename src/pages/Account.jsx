@@ -1,3 +1,4 @@
+import "./commercial-pages.css";
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -48,8 +49,8 @@ export default function Account() {
   };
 
   return (
-    <div className="px-6 lg:px-10 py-16 md:py-24">
-      <div className="max-w-3xl mx-auto">
+    <div className="margin-commerce margin-commerce-account">
+      <section className="margin-commerce-intro"><div className="margin-commerce-centre">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -62,6 +63,56 @@ export default function Account() {
           <p className="text-sm font-sans text-muted-foreground">{user?.email}</p>
         </motion.div>
 
+        <div className="margin-commerce-account-links">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.15 }}
+            className="margin-commerce-account-option"
+          >
+
+            <h2 className="font-sans text-lg font-semibold text-foreground mb-2">Your downloads</h2>
+            <p className="text-sm font-sans text-muted-foreground leading-relaxed mb-6">
+              Access every resource you have purchased, ready to download anytime.
+            </p>
+            <Link to="/library" className="inline-flex items-center font-mono text-xs tracking-widest uppercase text-primary group">
+              Open library
+            </Link>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="margin-commerce-account-option"
+          >
+
+            <h2 className="font-sans text-lg font-semibold text-foreground mb-2">Sign out</h2>
+            <p className="text-sm font-sans text-muted-foreground leading-relaxed mb-6">
+              End your session on this device.
+            </p>
+            <button onClick={() => signOut()} className="font-mono text-xs tracking-widest uppercase text-primary group">
+              Sign out
+            </button>
+            <Link to="/reset-password" className="block mt-4 font-mono text-xs tracking-widest uppercase text-muted-foreground hover:text-foreground transition-colors">
+              Change password
+            </Link>
+          </motion.div>
+        </div>
+
+        {isAdmin && (
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.25 }}
+          >
+            <Link to="/admin" className="font-mono text-xs tracking-widest uppercase text-muted-foreground hover:text-foreground transition-colors">
+              Studio CMS
+            </Link>
+          </motion.div>
+        )}
+      </div></section>
+      <section className="margin-commerce-content" aria-label="Personal details" tabIndex={0}><div className="margin-commerce-form">
         {/* Personal details */}
         <motion.form
           onSubmit={handleSave}
@@ -71,7 +122,6 @@ export default function Account() {
           className="mb-16"
         >
           <div className="flex items-center gap-3 mb-3">
-            <UserCircle className="w-5 h-5 text-primary" />
             <h2 className="font-sans text-lg font-semibold text-foreground">Personal details</h2>
           </div>
           <p className="text-sm font-sans text-muted-foreground leading-relaxed mb-8 max-w-md">
@@ -120,55 +170,7 @@ export default function Account() {
           </div>
         </motion.form>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.15 }}
-            className="bg-secondary/50 p-8 rounded-[8px]"
-          >
-            <Download className="w-5 h-5 text-primary mb-5" />
-            <h2 className="font-sans text-lg font-semibold text-foreground mb-2">Your downloads</h2>
-            <p className="text-sm font-sans text-muted-foreground leading-relaxed mb-6">
-              Access every resource you have purchased, ready to download anytime.
-            </p>
-            <Link to="/library" className="inline-flex items-center font-mono text-xs tracking-widest uppercase text-primary group">
-              Open library
-            </Link>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="bg-secondary/50 p-8 rounded-[8px]"
-          >
-            <LogOut className="w-5 h-5 text-primary mb-5" />
-            <h2 className="font-sans text-lg font-semibold text-foreground mb-2">Sign out</h2>
-            <p className="text-sm font-sans text-muted-foreground leading-relaxed mb-6">
-              End your session on this device.
-            </p>
-            <button onClick={() => signOut()} className="font-mono text-xs tracking-widest uppercase text-primary group">
-              Sign out
-            </button>
-            <Link to="/reset-password" className="block mt-4 font-mono text-xs tracking-widest uppercase text-muted-foreground hover:text-foreground transition-colors">
-              Change password
-            </Link>
-          </motion.div>
-        </div>
-
-        {isAdmin && (
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.25 }}
-          >
-            <Link to="/admin" className="font-mono text-xs tracking-widest uppercase text-muted-foreground hover:text-foreground transition-colors">
-              Studio CMS
-            </Link>
-          </motion.div>
-        )}
-      </div>
+      </div></section>
     </div>
   );
 }

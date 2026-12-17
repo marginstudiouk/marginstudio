@@ -1,3 +1,4 @@
+import "./commercial-pages.css";
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -41,9 +42,8 @@ export default function Cart() {
 
   if (items.length === 0) {
     return (
-      <div className="min-h-[60vh] flex flex-col items-center justify-center px-6 text-center">
-        <ShoppingBag className="w-8 h-8 text-muted-foreground mb-5" />
-        <h1 className="font-display text-3xl tracking-wide text-foreground mb-3">Your cart is empty</h1>
+      <div className="margin-commerce margin-commerce-empty">
+        <h1 className="font-display text-3xl tracking-wide text-foreground mb-3">Your shopping bag is empty</h1>
         <p className="text-sm font-sans text-muted-foreground mb-8 max-w-sm">
           Browse the shop and add something to your cart — it'll be here when you come back.
         </p>
@@ -58,22 +58,40 @@ export default function Cart() {
   }
 
   return (
-    <div className="px-6 lg:px-10 py-16 md:py-24">
-      <div className="max-w-3xl mx-auto">
+    <div className="margin-commerce margin-commerce-cart">
+      <section className="margin-commerce-intro"><div className="margin-commerce-centre">
         <motion.h1
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           className="font-display text-5xl md:text-6xl tracking-wide text-foreground leading-[0.9] mb-12"
         >
-          Your cart
+          Your shopping bag
         </motion.h1>
 
-        <div className="divide-y divide-border border-y border-border mb-10">
+        <div className="flex items-center justify-between mb-8">
+          <span className="font-mono text-xs tracking-widest uppercase text-muted-foreground">Subtotal</span>
+          <span className="font-mono text-xl text-foreground">£{subtotal.toFixed(2)}</span>
+        </div>
+
+        <button
+          onClick={handleCheckout}
+          disabled={checkingOut}
+          className="w-full bg-primary text-primary-foreground hover:bg-primary/90 disabled:opacity-60 transition-colors py-4 font-mono text-xs tracking-widest uppercase flex items-center justify-center gap-2"
+        >
+          {checkingOut ? (
+            <><Loader2 className="w-3.5 h-3.5 animate-spin" /> Redirecting to checkout</>
+          ) : (
+            'Checkout'
+          )}
+        </button>
+      </div></section>
+      <section className="margin-commerce-content" aria-label="Shopping bag items" tabIndex={0}>
+        <div className="margin-commerce-cart-lines">
           {items.map((line) => (
-            <div key={`${line.product_id}-${line.variant_id || 'base'}`} className="flex items-center gap-5 py-6">
+            <div key={`${line.product_id}-${line.variant_id || 'base'}`} className="margin-commerce-cart-line">
               <Link to={`/product/${line.slug}`} className="shrink-0">
-                <div className="w-20 h-20 bg-secondary/50 overflow-hidden rounded-[8px]">
+                <div className="w-20 h-20 bg-secondary/50 overflow-hidden ">
                   {line.cover_image_url ? (
                     <img src={line.cover_image_url} alt={line.name} className="w-full h-full object-contain" />
                   ) : null}
@@ -122,23 +140,7 @@ export default function Cart() {
           ))}
         </div>
 
-        <div className="flex items-center justify-between mb-8">
-          <span className="font-mono text-xs tracking-widest uppercase text-muted-foreground">Subtotal</span>
-          <span className="font-mono text-xl text-foreground">£{subtotal.toFixed(2)}</span>
-        </div>
-
-        <button
-          onClick={handleCheckout}
-          disabled={checkingOut}
-          className="w-full bg-primary text-primary-foreground hover:bg-primary/90 disabled:opacity-60 transition-colors py-4 font-mono text-xs tracking-widest uppercase flex items-center justify-center gap-2"
-        >
-          {checkingOut ? (
-            <><Loader2 className="w-3.5 h-3.5 animate-spin" /> Redirecting to checkout</>
-          ) : (
-            'Checkout'
-          )}
-        </button>
-      </div>
+      </section>
     </div>
   );
 }

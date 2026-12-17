@@ -1,8 +1,9 @@
+import "../pages/commercial-pages.css";
 import { Link } from 'react-router-dom';
 
 export default function PageNotFound() {
   return (
-    <div className="min-h-screen flex items-center justify-center px-6 lg:px-10 py-16 bg-background">
+    <div className="margin-commerce margin-commerce-empty margin-commerce-not-found">
       <div className="max-w-xl w-full text-center">
         <h1 className="font-display text-6xl md:text-8xl tracking-wide text-foreground leading-[0.9] mb-8">
           This page is<br />unpublished.

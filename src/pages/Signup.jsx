@@ -1,3 +1,4 @@
+import "./commercial-pages.css";
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -33,7 +34,7 @@ export default function Signup() {
 
   if (done) {
     return (
-      <div className="px-6 lg:px-10 py-16 md:py-24">
+      <div className="margin-commerce margin-commerce-empty">
         <div className="max-w-sm mx-auto text-center">
           <h1 className="font-display text-3xl tracking-wide text-foreground mb-4">Check your email</h1>
           <p className="text-sm font-sans text-muted-foreground">
@@ -45,21 +46,23 @@ export default function Signup() {
   }
 
   return (
-    <div className="px-6 lg:px-10 py-16 md:py-24">
-      <div className="max-w-sm mx-auto">
+    <div className="margin-commerce margin-commerce-auth">
+      <section className="margin-commerce-intro"><div className="margin-commerce-centre">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="mb-10">
           <h1 className="font-display text-4xl md:text-5xl tracking-wide text-foreground leading-[0.9] mb-2">Create account</h1>
         </motion.div>
+      </div></section>
+      <section className="margin-commerce-content"><div className="margin-commerce-form">
 
         <form onSubmit={handleSubmit} className="space-y-5">
           {error && <p className="text-sm font-sans text-destructive">{error}</p>}
           <div>
-            <label className={labelClass}>Email</label>
-            <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className={inputClass} />
+            <label htmlFor="margin-email" className={labelClass}>Email</label>
+            <input id="margin-email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className={inputClass} />
           </div>
           <div>
-            <label className={labelClass}>Password</label>
-            <input type="password" required minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} className={inputClass} />
+            <label htmlFor="margin-password" className={labelClass}>Password</label>
+            <input id="margin-password" type="password" required minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} className={inputClass} />
           </div>
 
           <button
@@ -75,7 +78,7 @@ export default function Signup() {
           Already have an account?{' '}
           <Link to="/login" className="text-primary hover:underline">Sign in</Link>
         </p>
-      </div>
+      </div></section>
     </div>
   );
 }

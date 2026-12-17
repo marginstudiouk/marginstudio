@@ -1,3 +1,4 @@
+import "./commercial-pages.css";
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/lib/AuthContext';
@@ -28,18 +29,20 @@ export default function StudioLogin() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background px-6">
-      <div className="max-w-sm w-full">
+    <div className="margin-commerce margin-commerce-auth">
+      <section className="margin-commerce-intro"><div className="margin-commerce-centre">
         <h1 className="font-display text-3xl tracking-wide text-foreground text-center mb-10">Studio Admin</h1>
+      </div></section>
+      <section className="margin-commerce-content"><div className="margin-commerce-form">
         <form onSubmit={handleSubmit} className="space-y-5">
           {error && <p className="text-sm font-sans text-destructive">{error}</p>}
           <div>
-            <label className={labelClass}>Email</label>
-            <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className={inputClass} />
+            <label htmlFor="margin-email" className={labelClass}>Email</label>
+            <input id="margin-email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className={inputClass} />
           </div>
           <div>
-            <label className={labelClass}>Password</label>
-            <input type="password" required value={password} onChange={(e) => setPassword(e.target.value)} className={inputClass} />
+            <label htmlFor="margin-password" className={labelClass}>Password</label>
+            <input id="margin-password" type="password" required value={password} onChange={(e) => setPassword(e.target.value)} className={inputClass} />
           </div>
           <button
             type="submit"
@@ -49,7 +52,7 @@ export default function StudioLogin() {
             {submitting ? <><Loader2 className="w-3.5 h-3.5 animate-spin" /> Signing in</> : 'Sign in'}
           </button>
         </form>
-      </div>
+      </div></section>
     </div>
   );
 }

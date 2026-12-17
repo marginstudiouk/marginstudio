@@ -1,3 +1,4 @@
+import "./commercial-pages.css";
 import React, { useState, useEffect } from 'react';
 import { supabase, callFunction } from '@/lib/supabaseClient';
 import { useAuth } from '@/lib/AuthContext';
@@ -48,11 +49,11 @@ export default function Library() {
   };
 
   return (
-    <div className="px-6 lg:px-10 py-16 md:py-24">
-      <div className="max-w-4xl mx-auto">
+    <div className="margin-commerce margin-commerce-library">
+      <section className="margin-commerce-intro"><div className="margin-commerce-centre">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="mb-16">
           <h1 className="font-display text-6xl md:text-8xl tracking-wide text-foreground leading-[0.9] mb-4">
-            My<br />Resources
+            My resources
           </h1>
           <p className="text-sm font-sans text-muted-foreground max-w-md leading-relaxed mt-4">
             Your purchased kits, systems, and templates. Each one can be downloaded up to 5 times.
@@ -64,13 +65,14 @@ export default function Library() {
           )}
         </motion.div>
 
+      </div></section>
+      <section className="margin-commerce-content" aria-label="Purchased resources" tabIndex={0}>
         {isLoading ? (
           <div className="flex items-center justify-center py-20">
             <Loader2 className="w-5 h-5 animate-spin text-muted-foreground" />
           </div>
         ) : purchases.length === 0 ? (
-          <div className="py-20 border border-dashed border-border text-center grid-overlay">
-            <Package className="w-8 h-8 text-muted-foreground/40 mx-auto mb-5" />
+          <div className="margin-commerce-library-empty">
             <p className="font-mono text-xs text-muted-foreground tracking-widest uppercase mb-6">
               No resources purchased yet
             </p>
@@ -82,7 +84,7 @@ export default function Library() {
             </Link>
           </div>
         ) : (
-          <div>
+          <div className="margin-commerce-library-grid">
             {purchases.map((item, i) => {
               const isPremadeCover = item.product?.category === 'premade_covers';
               const remaining = item.max_downloads - item.download_count;
@@ -92,15 +94,15 @@ export default function Library() {
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.4, delay: i * 0.05 }}
-                  className="flex items-start justify-between gap-6 py-7 border-b border-border"
+                  className="margin-commerce-library-item"
                 >
-                  <div className="flex items-start gap-5">
+                  <div className="margin-commerce-library-art">
                     {item.product?.cover_image_url ? (
-                      <div className="w-16 h-12 bg-background overflow-hidden flex-shrink-0 rounded-[8px]">
+                      <div className="margin-commerce-library-image">
                         <img src={item.product.cover_image_url} alt={item.product_name} className="w-full h-full object-contain" />
                       </div>
                     ) : (
-                      <div className="w-16 h-12 bg-background flex-shrink-0" />
+                      <div className="margin-commerce-library-image is-empty" />
                     )}
                     <div>
                       <h3 className="font-sans text-sm font-medium text-foreground">{item.product_name}</h3>
@@ -146,7 +148,7 @@ export default function Library() {
             })}
           </div>
         )}
-      </div>
+      </section>
     </div>
   );
 }

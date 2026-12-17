@@ -1,3 +1,4 @@
+import "./commercial-pages.css";
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -39,11 +40,13 @@ export default function ResetPassword() {
   };
 
   return (
-    <div className="px-6 lg:px-10 py-16 md:py-24">
-      <div className="max-w-sm mx-auto">
+    <div className="margin-commerce margin-commerce-auth">
+      <section className="margin-commerce-intro"><div className="margin-commerce-centre">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="mb-10">
           <h1 className="font-display text-4xl md:text-5xl tracking-wide text-foreground leading-[0.9] mb-2">New password</h1>
         </motion.div>
+      </div></section>
+      <section className="margin-commerce-content"><div className="margin-commerce-form">
 
         {done ? (
           <p className="text-sm font-sans text-primary">Password updated. Taking you to your account…</p>
@@ -51,12 +54,12 @@ export default function ResetPassword() {
           <form onSubmit={handleSubmit} className="space-y-5">
             {error && <p className="text-sm font-sans text-destructive">{error}</p>}
             <div>
-              <label className={labelClass}>New password</label>
-              <input type="password" required minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} className={inputClass} />
+              <label htmlFor="margin-password" className={labelClass}>New password</label>
+              <input id="margin-password" type="password" required minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} className={inputClass} />
             </div>
             <div>
-              <label className={labelClass}>Confirm password</label>
-              <input type="password" required minLength={8} value={confirm} onChange={(e) => setConfirm(e.target.value)} className={inputClass} />
+              <label htmlFor="margin-confirm" className={labelClass}>Confirm password</label>
+              <input id="margin-confirm" type="password" required minLength={8} value={confirm} onChange={(e) => setConfirm(e.target.value)} className={inputClass} />
             </div>
             <button
               type="submit"
@@ -67,7 +70,7 @@ export default function ResetPassword() {
             </button>
           </form>
         )}
-      </div>
+      </div></section>
     </div>
   );
 }
