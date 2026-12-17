@@ -164,3 +164,64 @@
 .margin-service-long-copy p{font:400 16px/1.45 var(--studio-body);margin:0;}
 @media(max-width:760px),(max-height:540px){.margin-preview{aspect-ratio:1;}.margin-service-copy{height:auto;}.margin-service-introduction{min-height:0;}.margin-audience-journey .rolke-journey-screen{padding-bottom:0;}.margin-journey-prev{bottom:16px;background:var(--studio-citron);padding:8px;}.margin-journey-next{bottom:16px;}.margin-service-long-copy{padding-bottom:24px;}}
 @media(prefers-reduced-motion:reduce){.margin-preview-slide{transition:none;}}
+
+
+@media (min-width:761px) and (min-height:541px) {
+
+    .margin-audience-journey .rolke-journey-track {
+        gap: 0;
+        padding: 0;
+        scroll-padding: 0;
+        overflow-y: hidden;
+        scroll-snap-type: x mandatory;
+    }
+
+    .margin-audience-journey .rolke-journey-screen {
+        flex: 0 0 100%;
+        width: 100%;
+        max-width: 100%;
+        overflow: hidden;
+        scroll-snap-stop: always;
+    }
+
+    .margin-audience-journey
+    .rolke-journey-copy-half {
+        overscroll-behavior: contain;
+        touch-action: pan-y;
+    }
+
+    .margin-audience-journey
+    .rolke-journey-copy-half:has(.margin-service-copy) {
+        padding-top: 0;
+        padding-bottom: 0;
+        overflow: hidden;
+    }
+
+    .margin-service-copy {
+        flex: 1;
+        height: 100%;
+        min-height: 0;
+        overflow-y: auto;
+        overflow-x: hidden;
+        overscroll-behavior: contain;
+        scrollbar-width: none;
+    }
+
+    .margin-service-copy::-webkit-scrollbar {
+        display: none;
+    }
+
+    .margin-service-introduction {
+        box-sizing: border-box;
+        min-height: 100%;
+        margin: 0 auto;
+        padding: clamp(72px,10dvh,105px) 0;
+        justify-content: center;
+    }
+
+    .margin-service-long-copy {
+        min-height: 100%;
+        padding-top: clamp(72px,10dvh,105px);
+        scroll-margin-top: 0;
+    }
+}

@@ -64,7 +64,7 @@ function Journey({stages:items,title,intro,packageError}){
   useEffect(()=>{
     const el=track.current;
     if(!el)return;
-    let frame=0, lastWheel=-Infinity, wheelTotal=0, consumed=false;
+    let frame=0;
     const desktop=window.matchMedia(desktopQuery);
     function sync(){
       frame=0;
@@ -73,25 +73,6 @@ function Journey({stages:items,title,intro,packageError}){
       }
     }
     function schedule(){if(!frame)frame=requestAnimationFrame(sync);}
-    function wheel(event){
-      if(!desktop.matches || event.ctrlKey || event.shiftKey || Math.abs(event.deltaX)>Math.abs(event.deltaY) || !event.deltaY)return;
-      // Let overflowing copy remain readable on smaller desktop displays.
-      for(let node=event.target;node && node!==el;node=node.parentElement){
-        if(!(node instanceof HTMLElement))continue;
-        if(/auto|scroll/.test(getComputedStyle(node).overflowY) && node.scrollHeight>node.clientHeight+2 &&
-          (event.deltaY>0?node.scrollTop+node.clientHeight<node.scrollHeight-2:node.scrollTop>2))return;
-      }
-      event.preventDefault();
-      const now=performance.now();
-      if(now-lastWheel>200){wheelTotal=0;consumed=false;}
-      lastWheel=now;
-      if(consumed)return;
-      wheelTotal+=event.deltaY*(event.deltaMode===1?16:event.deltaMode===2?el.clientHeight:1);
-      if(Math.abs(wheelTotal)<30)return;
-      consumed=true;
-      const current=Math.round(el.scrollLeft/el.clientWidth);
-      goTo(Math.max(0,Math.min(stages.length-1,current+Math.sign(wheelTotal))));
-    }
     function resize(){
       if(desktop.matches){
         const index=screens.current.findIndex(screen=>screen?.classList.contains('is-active'));
@@ -100,12 +81,12 @@ function Journey({stages:items,title,intro,packageError}){
       }
     }
     el.addEventListener('scroll',schedule,{passive:true});
-    el.addEventListener('wheel',wheel,{passive:false});
+
     window.addEventListener('resize',resize);
     schedule();
     return ()=>{
       el.removeEventListener('scroll',schedule);
-      el.removeEventListener('wheel',wheel);
+
       window.removeEventListener('resize',resize);
       cancelAnimationFrame(frame);
     };
