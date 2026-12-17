@@ -4,7 +4,7 @@ import { supabase, callFunction } from '@/lib/supabaseClient';
 import { useAuth } from '@/lib/AuthContext';
 import { useCart } from '@/lib/CartContext';
 import { useQuery } from '@tanstack/react-query';
-import { Download, Package, Loader2, Mail } from 'lucide-react';
+import { Download, Loader2, Mail } from 'lucide-react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { toast } from 'sonner';

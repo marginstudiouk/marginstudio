@@ -2,7 +2,7 @@ import "./commercial-pages.css";
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Trash2, Loader2, Minus, Plus, ShoppingBag } from 'lucide-react';
+import { Trash2, Loader2, Minus, Plus } from 'lucide-react';
 import { toast } from 'sonner';
 import { useCart } from '@/lib/CartContext';
 import { useAuth } from '@/lib/AuthContext';

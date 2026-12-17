@@ -2,7 +2,7 @@ import "./commercial-pages.css";
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { LogOut, Download, UserCircle, Check } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { useAuth } from '@/lib/AuthContext';
 
 

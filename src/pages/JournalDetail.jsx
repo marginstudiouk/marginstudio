@@ -2,7 +2,6 @@ import './editorial-index.css';
 
 import React,{useState,useEffect,useRef,useMemo} from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import { supabase } from '@/lib/supabaseClient';
 import { useQuery } from '@tanstack/react-query';
 
