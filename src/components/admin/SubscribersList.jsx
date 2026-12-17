@@ -12,7 +12,7 @@ function downloadCSV(subscribers) {
     s.marketing_consent_at ?? '',
     s.marketing_consent_source ?? '',
   ]);
-  const escape = (val) => `"${String(val).replace(/"/g, '""')}"`;
+  const escape = (val) => { const text = String(val); return `"${(/^[\s]*[=+@-]|^[\t\r\n]/.test(text) ? "'" + text : text).replace(/"/g, '""')}"`; };
   const csv = [header, ...rows].map((row) => row.map(escape).join(',')).join('\n');
 
   const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });

@@ -50,18 +50,8 @@ export default function Contact() {
     setError('');
     try {
       const payload=selectedPackage?{...form,project_type:'package',message:`Package requested: ${selectedPackage.name} (${selectedPackage.slug})\nAdvertised price: ${selectedPackage.price} ${selectedPackage.cadence}\nPreferred timescale: ${timescale}\n\n${form.message}`} : form;
-      const { error: dbError } = await supabase.from('inquiries').insert({
-        name: form.name,
-        email: form.email,
-        project_type: payload.project_type,
-        budget: form.budget,
-        message: payload.message,
-        status: 'new',
-      });
-      if (dbError) throw dbError;
-
-      // Best-effort email notification. The enquiry is already saved either way.
-      supabase.functions.invoke('send-contact-email', { body: payload }).catch(() => {});
+      const { data, error: dbError } = await supabase.functions.invoke('send-contact-email', { body: {...payload,server_save:true} });
+      if (dbError || !data?.ok) throw dbError || new Error('Enquiry not saved');
 
       setSubmitted(true);
     } catch (err) {

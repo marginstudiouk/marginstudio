@@ -15,6 +15,7 @@
 
 import { createClient } from "npm:@supabase/supabase-js@2";
 import Stripe from "npm:stripe@16";
+import { escapeHtml } from "../_shared/security.ts";
 
 const stripe = new Stripe(Deno.env.get("STRIPE_SECRET_KEY")!, {
   apiVersion: "2024-06-20",
@@ -54,8 +55,9 @@ Deno.serve(async (req) => {
     return new Response(`Webhook Error: ${err.message}`, { status: 400 });
   }
 
-  if (event.type === "checkout.session.completed") {
+  if (event.type === "checkout.session.completed" || event.type === "checkout.session.async_payment_succeeded") {
     const session = event.data.object as Stripe.Checkout.Session;
+    if (session.payment_status !== "paid" && session.payment_status !== "no_payment_required") return new Response("Payment pending", {status:200});
     const { user_id } = session.metadata ?? {};
 
     if (!user_id) {
@@ -94,7 +96,8 @@ Deno.serve(async (req) => {
       existingQuery = variantId
         ? existingQuery.eq("variant_id", variantId)
         : existingQuery.is("variant_id", null);
-      const { data: existing } = await existingQuery.maybeSingle();
+      const { data: existing, error: existingError } = await existingQuery.maybeSingle();
+      if (existingError) return new Response("Purchase lookup failed", {status:500});
 
       if (existing) continue;
 
@@ -112,8 +115,9 @@ Deno.serve(async (req) => {
       });
 
       if (insertError) {
+        if (insertError.code === "23505") continue;
         console.error("Failed to insert purchase:", insertError);
-        continue;
+        return new Response("Purchase insert failed", {status:500});
       }
 
       purchasedForEmail.push({ name: lineName, amount: lineAmount });
@@ -135,7 +139,7 @@ Deno.serve(async (req) => {
     if (purchasedForEmail.length > 0) {
       const customerEmail = session.customer_email ?? session.customer_details?.email;
       const itemsListHtml = purchasedForEmail
-        .map((p) => `<li>${p.name} — £${p.amount.toFixed(2)}</li>`)
+        .map((p) => `<li>${escapeHtml(p.name)} — £${p.amount.toFixed(2)}</li>`)
         .join("");
       const total = ((session.amount_total ?? 0) / 100).toFixed(2);
 
@@ -152,7 +156,7 @@ Deno.serve(async (req) => {
       await sendEmail(
         NOTIFY_EMAIL,
         `New sale: ${purchasedForEmail.length > 1 ? `${purchasedForEmail.length} items` : purchasedForEmail[0].name}`,
-        `<p>${customerEmail ?? "A customer"} just bought:</p>
+        `<p>${escapeHtml(customerEmail ?? "A customer")} just bought:</p>
          <ul>${itemsListHtml}</ul>
          <p>Total: £${total}</p>
          <p>Payment intent: ${session.payment_intent}</p>`

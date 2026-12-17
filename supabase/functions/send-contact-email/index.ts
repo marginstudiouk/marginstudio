@@ -5,6 +5,9 @@
 
 import { corsHeaders, handleOptions } from "../_shared/cors.ts";
 
+import { createClient } from "npm:@supabase/supabase-js@2";
+import { escapeHtml, reply, allowRequest } from "../_shared/security.ts";
+const admin = createClient(Deno.env.get("SUPABASE_URL")!,Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY")!;
 const FROM_EMAIL = Deno.env.get("FROM_EMAIL") ?? "Margin Studio <hello@marginstudio.co.uk>";
 const NOTIFY_EMAIL = Deno.env.get("NOTIFY_EMAIL") ?? "hello@marginstudio.co.uk";
@@ -14,15 +17,20 @@ Deno.serve(async (req) => {
   if (preflight) return preflight;
 
   try {
-    const { name, email, project_type, budget, message } = await req.json();
+    const { name, email, project_type, budget, message, server_save } = await req.json();
 
-    if (!name || !email || !message) {
+    if (typeof name !== "string" || !name.trim() || name.length>200 || typeof email !== "string" || email.length>254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || typeof message !== "string" || !message.trim() || message.length>12000 || (budget != null && (typeof budget!=="string" || budget.length>500)) || !["branding","campaign","social_media","email_marketing","book_cover","website","package","other"].includes(project_type ?? "other")) {
       return new Response(JSON.stringify({ error: "name, email and message are required" }), {
         status: 400,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
 
+    if (!await allowRequest(admin,"contact",email.trim().toLowerCase())) return reply(429,{error:"Too many enquiries. Try again later."});
+    if (server_save === true) {
+    const {error: saveError}=await admin.from("inquiries").insert({name:name.trim(),email:email.trim().toLowerCase(),project_type:project_type??"other",budget:budget??null,message,status:"new"});
+    if(saveError) throw saveError;
+    }
     const resendResponse = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: {
@@ -35,12 +43,12 @@ Deno.serve(async (req) => {
         reply_to: email,
         subject: `New enquiry: ${name} (${project_type ?? "other"})`,
         html: `
-          <p><strong>Name:</strong> ${name}</p>
-          <p><strong>Email:</strong> ${email}</p>
-          <p><strong>Project type:</strong> ${project_type ?? "—"}</p>
-          <p><strong>Budget:</strong> ${budget ?? "—"}</p>
+          <p><strong>Name:</strong> ${escapeHtml(name)}</p>
+          <p><strong>Email:</strong> ${escapeHtml(email)}</p>
+          <p><strong>Project type:</strong> ${escapeHtml(project_type ?? "—")}</p>
+          <p><strong>Budget:</strong> ${escapeHtml(budget ?? "—")}</p>
           <p><strong>Message:</strong></p>
-          <p>${(message as string).replace(/\n/g, "<br/>")}</p>
+          <p>${escapeHtml(message).replace(/\n/g, "<br/>")}</p>
         `,
       }),
     });
@@ -48,8 +56,8 @@ Deno.serve(async (req) => {
     if (!resendResponse.ok) {
       const errText = await resendResponse.text();
       console.error("Resend error:", errText);
-      return new Response(JSON.stringify({ error: "Email failed to send, but your enquiry was saved." }), {
-        status: 502,
+      return new Response(JSON.stringify({ ok: true, notification_sent: false }), {
+        status: 200,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }

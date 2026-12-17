@@ -9,6 +9,8 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders, handleOptions } from "../_shared/cors.ts";
 
+import { escapeHtml, reply, allowRequest } from "../_shared/security.ts";
+
 const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY")!;
 const FROM_EMAIL = Deno.env.get("FROM_EMAIL") ?? "Margin Studio <hello@marginstudio.co.uk>";
 
@@ -27,6 +29,8 @@ Deno.serve(async (req) => {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) {
       return new Response(JSON.stringify({ error: "Valid email required" }), { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } });
     }
+    if (name != null && (typeof name !== "string" || name.length > 200)) return reply(400,{error:"Invalid name"});
+    if (!await allowRequest(supabaseAdmin,"resource",email)) return reply(429,{error:"Too many requests. Try again later."});
     async function recordConsent(source: string) {
       const { error } = await supabaseAdmin.from("subscribers").upsert({
         email,
@@ -103,9 +107,9 @@ Deno.serve(async (req) => {
         to: email,
         subject: `Your download: ${product.name}`,
         html: `
-          <p>Hi ${name || "there"},</p>
-          <p>Here's your copy of <strong>${product.name}</strong>:</p>
-          <p><a href="${signed.signedUrl}">Download ${product.name}</a></p>
+          <p>Hi ${escapeHtml(name || "there")},</p>
+          <p>Here's your copy of <strong>${escapeHtml(product.name)}</strong>:</p>
+          <p><a href="${escapeHtml(signed.signedUrl)}">Download ${escapeHtml(product.name)}</a></p>
           <p>This link works for 7 days. If it expires, just reply to this email.</p>
         `,
       }),

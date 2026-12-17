@@ -107,10 +107,15 @@ Deno.serve(async (req) => {
       });
     }
 
-    await supabaseAdmin
+    const { data: claimed, error: claimError } = await supabaseAdmin
       .from("purchases")
       .update({ download_count: purchase.download_count + 1 })
-      .eq("id", purchase_id);
+      .eq("id", purchase_id).eq("user_id", user.id)
+      .eq("status", "completed").eq("download_count", purchase.download_count)
+      .eq("max_downloads", purchase.max_downloads)
+      .select("id").maybeSingle();
+    if (claimError) throw claimError;
+    if (!claimed) return new Response(JSON.stringify({error:"Download limit reached or another request is in progress. Please retry."}), {status:409,headers:{...corsHeaders,"Content-Type":"application/json"}});
 
     return new Response(
       JSON.stringify({
