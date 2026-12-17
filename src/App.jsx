@@ -17,7 +17,7 @@ import ProductDetail from './pages/ProductDetail';
 import Cart from './pages/Cart';
 import Library from './pages/Library';
 import Services from './pages/Services';
-import Authors from './pages/Authors';
+import AudienceJourney from './pages/AudienceJourney';
 import ServiceDetail from './pages/ServiceDetail';
 import About from './pages/About';
 import Contact from './pages/Contact';
@@ -51,7 +51,9 @@ function App() {
                 <Route path="/case-studies/:slug" element={<CaseStudy />} />
                 <Route path="/product/:slug" element={<ProductDetail />} />
                 <Route path="/cart" element={<Cart />} />
-                <Route path="/authors" element={<Authors />} />
+                <Route path="/authors" element={<AudienceJourney audience="authors" />} />
+                <Route path="/publishers" element={<AudienceJourney audience="publishers" />} />
+                <Route path="/bookish-brands" element={<AudienceJourney audience="bookish-brands" />} />
                 <Route path="/services" element={<Services />} />
                 <Route path="/services/:slug" element={<ServiceDetail />} />
                 <Route path="/about" element={<About />} />

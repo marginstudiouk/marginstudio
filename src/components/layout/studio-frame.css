@@ -6,8 +6,8 @@
 .margin-studio-navigation, .margin-studio-controls { display: flex; align-items: center; gap: clamp(10px, .9vw, 18px); }
 .margin-studio-navigation { margin-left: auto; font-size: 12px; line-height: 1.3; text-transform: uppercase; }
 .margin-studio-navigation button { text-transform: inherit; white-space: nowrap; }
-.margin-studio-header a:hover, .margin-studio-header button:hover, .margin-studio-footer a:hover { text-decoration: underline; text-underline-offset: .2em; }
-.margin-studio-navigation a[aria-current=page] { text-decoration: underline; text-underline-offset: .2em; }
+.margin-studio-header a:hover, .margin-studio-header button:hover, .margin-studio-footer a:hover { text-decoration: none; text-underline-offset: .2em; }
+.margin-studio-navigation a[aria-current=page] { text-decoration: none; text-underline-offset: .2em; }
 .margin-studio-header :focus-visible, .margin-studio-footer :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 .margin-studio-controls > a { display: grid; place-items: center; min-width: 28px; min-height: 28px; }
 .margin-studio-cart { position: relative; }
@@ -30,3 +30,7 @@
   .margin-studio-menu-toggle[aria-expanded=true] > span:last-child { transform: translateY(-8px) rotate(-45deg); }
   .margin-studio-footer-links, .margin-studio-legal { padding: 12px 5vw; }
 }
+
+.margin-studio-header a:hover,.margin-studio-header button:hover,.margin-studio-footer a:hover {opacity:.65;text-decoration:none;}
+.margin-studio-navigation a[aria-current=page] {font-weight:700;text-decoration:none;}
+@media(min-width:1001px) and (max-width:1250px){.margin-studio-navigation{font-size:10px;gap:8px;}}

@@ -7,8 +7,8 @@ import '../components/home/home-split.css';
 
 const audiences = [
   { name: 'Authors', to: '/authors', tone: 'citron', text: 'Professional editorial support to help prepare your manuscript for publication. Custom book cover design, author websites and book marketing for independent and traditionally published authors.' },
-  { name: 'Publishers', to: '/services', tone: 'citron', text: 'Editorial support, book design and production for publishing teams. Strategic launch and ongoing marketing campaigns built around your book and readership.' },
-  { name: 'Bookish brands', to: '/services', tone: 'citron', text: 'Branding, websites and focused marketing for bookshops, literary agencies, festivals and other book businesses.' },
+  { name: 'Publishers', to: '/publishers', tone: 'citron', text: 'Editorial support, book design and production for publishing teams. Strategic launch and ongoing marketing campaigns built around your book and readership.' },
+  { name: 'Bookish brands', to: '/bookish-brands', tone: 'citron', text: 'Branding, websites and focused marketing for bookshops, literary agencies, festivals and other book businesses.' },
 ];
 
 export default function Home() {
