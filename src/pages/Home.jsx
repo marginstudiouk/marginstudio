@@ -48,7 +48,14 @@ export default function Home() {
         onKeyDown={e => { if (e.key === 'Escape') setPaused(p => !p); }}>
         <div className="margin-split-panels" style={{'--audience-active': active}}>
           {audiences.map((audience, i) => <Link key={audience.name} className={`margin-colour-panel ${audience.tone}`} to={audience.to} tabIndex={reduce || i === active ? 0 : -1} aria-hidden={!reduce && i !== active ? true : undefined}>
-            <div className="margin-colour-copy"><h2>{audience.name}</h2><p>{audience.text}</p></div>
+            <div className="margin-colour-copy"><h2>{audience.name}</h2><p>{audience.text}</p>
+    <span className="margin-audience-pill">
+      {{
+        'Authors': 'Explore author services',
+        'Publishers': 'Explore publisher services',
+        'Bookish brands': 'Explore bookish brand services'
+      }[audience.name]}
+    </span></div>
           </Link>)}
         </div>
       </section>

@@ -9,7 +9,7 @@ export default function SiteLayout() {
   const home = pathname === "/";
   return (
     <div className={home ? "margin-site-home margin-home-exhibition-layout" : "min-h-screen flex flex-col bg-background"}>
-      {!home && <PencilCursor />}
+      <PencilCursor />
       <Navbar />
       <main className={home ? "margin-home-main" : "flex-1"}>
         <Outlet />

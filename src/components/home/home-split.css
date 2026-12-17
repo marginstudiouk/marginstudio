@@ -42,3 +42,25 @@
  .margin-split-audiences .margin-colour-panel {min-height:240px; height:auto;}
  .margin-site-home.margin-home-exhibition-layout {height:auto; min-height:100dvh; overflow:visible;}
 }
+
+
+.margin-audience-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    margin-top: 28px;
+    padding: 12px 24px;
+    border: 1px solid var(--studio-indigo);
+    border-radius: 999px;
+    font: 400 12px/1.2 var(--studio-mono);
+    text-transform: uppercase;
+    color: var(--studio-indigo);
+    transition: background .2s, color .2s;
+}
+
+.margin-colour-panel:hover .margin-audience-pill,
+.margin-colour-panel:focus-visible .margin-audience-pill {
+    background: var(--studio-indigo);
+    color: var(--studio-paper);
+}
