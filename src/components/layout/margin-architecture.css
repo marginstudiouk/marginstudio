@@ -93,3 +93,27 @@ div:has(>main>:is(.margin-split-catalogue,.margin-contact,.margin-about,.margin-
 .margin-v2-header.is-home .margin-studio-navigation.is-open {pointer-events:auto;}
 .margin-reader-page:focus {outline:none;}
 @media(prefers-reduced-motion:reduce){.margin-reader-track {transition:none;}}
+
+/* Journal editorial colour scheme */
+.margin-journal-catalogue,
+.margin-journal-catalogue .margin-split-catalogue-intro,
+.margin-journal-catalogue .margin-split-catalogue-scroll,
+.margin-journal-reader,
+.margin-reader-copy,
+.margin-reader-controls {
+  background: var(--studio-paper);
+}
+
+.margin-reader-introduction p,
+.margin-reader-prose,
+.margin-reader-ending,
+.margin-journal-catalogue .margin-split-catalogue-intro p {
+  color: #191918;
+}
+
+.margin-journal-catalogue h1,
+.margin-journal-reader :is(h1,h2,h3,h4,h5,h6,a),
+.margin-reader-controls,
+.margin-reader-meta {
+  color: var(--studio-indigo);
+}
