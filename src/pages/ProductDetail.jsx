@@ -36,11 +36,13 @@ export default function ProductDetail() {
   })();
 
   const [showForm, setShowForm] = useState(false);
+  const [marketingOptIn, setMarketingOptIn] = useState(false);
   const [email, setEmail] = useState(cachedSubscriber?.email || '');
   const [name, setName] = useState(cachedSubscriber?.name || '');
   const [submitting, setSubmitting] = useState(false);
   const [downloadUrl, setDownloadUrl] = useState(null);
   const [formError, setFormError] = useState('');
+  useEffect(() => { setMarketingOptIn(false); setDownloadUrl(null); setShowForm(false); setFormError(''); }, [slug]);
 
   const { data: product, isLoading } = useQuery({
     queryKey: ['product', slug],
@@ -85,6 +87,7 @@ export default function ProductDetail() {
         email,
         name: name || undefined,
         product_id: product.id,
+        marketing_opt_in: marketingOptIn,
       });
 
       sessionStorage.setItem(
@@ -93,6 +96,7 @@ export default function ProductDetail() {
       );
 
       setDownloadUrl(url);
+      setMarketingOptIn(false);
     } catch (err) {
       setFormError(
         'Something went wrong, try again or email hello@marginstudio.co.uk.'
@@ -102,8 +106,7 @@ export default function ProductDetail() {
     }
   };
 
-  const alreadyKnown =
-    !!cachedSubscriber?.email && !downloadUrl && !showForm;
+  const alreadyKnown = false;
 
   if (isLoading) {
     return (
@@ -313,6 +316,13 @@ export default function ProductDetail() {
                       className="w-full bg-background border border-border px-3 py-2.5 text-sm font-sans focus:outline-none focus:border-primary"
                     />
 
+                    <p className="text-xs font-sans leading-relaxed text-primary text-left">
+                      We'll use your email address to provide your free resource. Read our <Link to="/privacy-policy" className="font-semibold">Privacy Policy</Link> for details.
+                    </p>
+                    <label className="flex items-start gap-2 text-left text-xs font-sans leading-relaxed text-primary">
+                      <input type="checkbox" className="mt-0.5 shrink-0 accent-[#302B80]" checked={marketingOptIn} onChange={(e) => setMarketingOptIn(e.target.checked)} />
+                      <span>I'd also like to receive news, resources and offers from MARGIN by email. I can unsubscribe at any time.</span>
+                    </label>
                     <button
                       type="submit"
                       disabled={submitting}
@@ -324,7 +334,7 @@ export default function ProductDetail() {
                           Sending
                         </>
                       ) : (
-                        'Join & download'
+                        'Download for free'
                       )}
                     </button>
                   </form>

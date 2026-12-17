@@ -56,6 +56,11 @@ export default function PrivacyPolicy() {
           </section>
 
           <section>
+            <h2 className="font-display text-xl tracking-wide text-foreground mb-4">Free resource requests and marketing</h2>
+            <p>When you request a free resource, we use your email address and any name you provide to deliver it. You can download without subscribing to marketing emails. If you choose to subscribe, we record your email address, consent date and source. You can withdraw your consent at any time by contacting hello@marginstudio.co.uk.</p>
+          </section>
+
+          <section>
             <h2 className="font-display text-xl tracking-wide text-foreground mb-4">Sharing your data</h2>
             <p>
               We do not sell your personal data. We may share information with trusted service providers who help us operate the site and process payments, only where necessary and under appropriate safeguards. We will disclose information where required by law.

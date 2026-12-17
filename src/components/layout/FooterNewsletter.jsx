@@ -1,12 +1,14 @@
 import React, { useState } from 'react';
 import { Loader2, Mail } from 'lucide-react';
-import { supabase } from '@/lib/supabaseClient';
+import { callFunction } from '@/lib/supabaseClient';
+import { Link } from 'react-router-dom';
 
 const SESSION_KEY = 'margin_subscribed';
 
 export default function FooterNewsletter() {
   const [email, setEmail] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState('');
   const [done, setDone] = useState(
     () => sessionStorage.getItem(SESSION_KEY) === '1'
   );
@@ -14,14 +16,15 @@ export default function FooterNewsletter() {
   const submit = async (e) => {
     e.preventDefault();
     setSubmitting(true);
+    setError('');
     try {
-      await supabase.from('subscribers').upsert({ email }, { onConflict: 'email' });
-    } catch {
-      // already subscribed or network issue. Still mark done
-    } finally {
-      setSubmitting(false);
+      await callFunction('send-subscriber-email', { email, newsletter_signup: true, marketing_opt_in: true });
       sessionStorage.setItem(SESSION_KEY, '1');
       setDone(true);
+    } catch {
+      setError('Unable to subscribe. Please try again.');
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -47,6 +50,7 @@ export default function FooterNewsletter() {
       />
       <button
         type="submit"
+        aria-label="Subscribe to the newsletter"
         disabled={submitting}
         className="inline-flex items-center justify-center font-mono text-xs tracking-widest uppercase bg-primary text-primary-foreground hover:bg-primary/90 disabled:opacity-60 transition-colors px-4 py-2.5"
       >
@@ -57,6 +61,8 @@ export default function FooterNewsletter() {
         )}
       </button>
       </form>
+      <p className="text-xs font-sans leading-relaxed mt-2">By signing up, you agree to receive MARGIN news, resources and offers by email. Unsubscribe at any time. Read our <Link to="/privacy-policy" className="font-semibold">Privacy Policy</Link>.</p>
+      {error && <p role="alert" className="text-xs mt-2">{error}</p>}
     </div>
   );
 }

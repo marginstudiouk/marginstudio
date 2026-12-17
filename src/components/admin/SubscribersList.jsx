@@ -4,11 +4,13 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Trash2, Download } from 'lucide-react';
 
 function downloadCSV(subscribers) {
-  const header = ['email', 'name', 'created_at'];
+  const header = ['email', 'name', 'created_at', 'marketing_consent_at', 'marketing_consent_source'];
   const rows = subscribers.map((s) => [
     s.email ?? '',
     s.name ?? '',
     s.created_at ?? '',
+    s.marketing_consent_at ?? '',
+    s.marketing_consent_source ?? '',
   ]);
   const escape = (val) => `"${String(val).replace(/"/g, '""')}"`;
   const csv = [header, ...rows].map((row) => row.map(escape).join(',')).join('\n');
@@ -31,7 +33,7 @@ export default function SubscribersList() {
   const { data: subscribers = [], isLoading } = useQuery({
     queryKey: ['admin-subscribers'],
     queryFn: async () => {
-      const { data, error } = await supabase.from('subscribers').select('*').order('created_at', { ascending: false }).limit(500);
+      const { data, error } = await supabase.from('subscribers').select('*').not('marketing_consent_at', 'is', null).order('created_at', { ascending: false }).limit(500);
       if (error) throw error;
       return data;
     },

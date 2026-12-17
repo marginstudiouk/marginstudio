@@ -22,7 +22,24 @@ Deno.serve(async (req) => {
   if (preflight) return preflight;
 
   try {
-    const { email, name, product_id } = await req.json();
+    const { email: rawEmail, name, product_id, marketing_opt_in, newsletter_signup } = await req.json();
+    const email = typeof rawEmail === "string" ? rawEmail.trim().toLowerCase() : "";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) {
+      return new Response(JSON.stringify({ error: "Valid email required" }), { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+    }
+    async function recordConsent(source: string) {
+      const { error } = await supabaseAdmin.from("subscribers").upsert({
+        email,
+        ...(typeof name === "string" && name.trim() ? { name: name.trim() } : {}),
+        marketing_consent_at: new Date().toISOString(),
+        marketing_consent_source: source,
+      }, { onConflict: "email" });
+      if (error) throw error;
+    }
+    if (newsletter_signup === true && marketing_opt_in === true) {
+      await recordConsent("contact_newsletter_v1");
+      return new Response(JSON.stringify({ subscribed: true }), { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+    }
     if (!email || !product_id) {
       return new Response(JSON.stringify({ error: "email and product_id are required" }), {
         status: 400,
@@ -30,8 +47,7 @@ Deno.serve(async (req) => {
       });
     }
 
-    // Record/update the subscriber (id conflict on unique email -> ignore).
-    await supabaseAdmin.from("subscribers").upsert({ email, name }, { onConflict: "email" });
+    // Download-only requests never create or update a marketing subscriber.
 
     const { data: product, error: productError } = await supabaseAdmin
       .from("products")
@@ -70,6 +86,10 @@ Deno.serve(async (req) => {
         status: 500,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
+    }
+
+    if (marketing_opt_in === true) {
+      await recordConsent("free_resource_v1");
     }
 
     await fetch("https://api.resend.com/emails", {
