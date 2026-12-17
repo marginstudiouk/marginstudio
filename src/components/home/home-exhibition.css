@@ -176,3 +176,44 @@
 .margin-intro.is-contracting { background:transparent; }
 
 @media(prefers-reduced-motion:reduce) { .margin-intro { display:none; } }
+
+
+/* Service exhibition */
+.margin-home-overlay {
+    background: none;
+    align-items: end;
+    justify-items: stretch;
+    padding: 0;
+}
+
+.margin-home-overlay > span {
+    display: block;
+    background: var(--studio-paper);
+    color: var(--studio-indigo);
+    padding: 14px 10px;
+    font: 400 clamp(14px, 1.2vw, 19px)/1.25 var(--studio-display);
+    text-align: center;
+}
+
+.margin-home-tile:hover .margin-home-overlay,
+.margin-home-tile:focus-visible .margin-home-overlay {
+    background: none;
+}
+
+.margin-home-proposition h1 {
+    font-weight: 400;
+    font-synthesis: none;
+    letter-spacing: -.035em;
+}
+
+.margin-intro {
+    background: var(--studio-paper);
+}
+
+.margin-intro-logo {
+    color: var(--studio-indigo);
+}
+
+.margin-intro.is-contracting {
+    background: transparent;
+}
