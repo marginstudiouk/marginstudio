@@ -64,3 +64,21 @@
     background: var(--studio-indigo);
     color: var(--studio-paper);
 }
+
+/* Centre homepage copy within its own panel */
+.margin-split-home > .margin-split-copy {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding-inline: clamp(24px, 4vw, 72px);
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.margin-split-copy > h1,
+.margin-split-copy > p {
+  margin-inline: auto;
+  text-align: center;
+  transform: none;
+}
