@@ -51,7 +51,7 @@ export default function Home() {
           {audiences.map((audience, i) => <article key={audience.name} className="margin-split-panel" hidden={active !== i}>
             <img className="margin-split-image" src={`/images/services/${audience.image}.webp`} alt="" />
             <div className="margin-split-panel-copy">
-              <h2>{audience.name}</h2>
+              <h2>{audience.name === 'Authors' ? <Link to="/authors">{audience.name}</Link> : audience.name}</h2>
               <p>{audience.text}</p>
               <div className="margin-split-service-links">{audience.slugs.map(slug => { const service = services.find(s => s.slug === slug); return service && <Link key={slug} to={`/services/${slug}`}>{service.name}</Link>; })}{audience.extra && <Link to={audience.extra.to}>{audience.extra.label}</Link>}</div>
             </div>

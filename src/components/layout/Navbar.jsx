@@ -6,7 +6,7 @@ import { useCart } from '@/lib/CartContext';
 import './studio-frame.css';
 
 // Existing destinations until the Work and audience pages are implemented.
-const links = [ ['Services', '/services'], ['Shop', '/shop'], ['Journal', '/journal'], ['About', '/about'], ['Contact', '/contact'] ];
+const links = [ ['Authors', '/authors'], ['Services', '/services'], ['Shop', '/shop'], ['Journal', '/journal'], ['About', '/about'], ['Contact', '/contact'] ];
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const header = useRef(null);
