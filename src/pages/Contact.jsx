@@ -1,3 +1,4 @@
+import './about-contact.css';
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import {useSearchParams} from 'react-router-dom';
@@ -70,13 +71,13 @@ export default function Contact() {
   };
 
   return (
-    <div className="px-6 lg:px-10 py-16 md:py-24">
-      <div className="max-w-2xl mx-auto">
+    <div className="margin-contact studio-contact-main">
+      <section className="studio-contact-intro">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="mb-14"
+          className="margin-contact-heading"
         >
           <h1 className="font-display text-5xl md:text-7xl tracking-wide text-foreground leading-[0.9] mb-6">
             {packageSlug?'Request package':'Contact'}
@@ -87,12 +88,15 @@ export default function Contact() {
         </motion.div>
 
         {packageSlug&&!submitted&&<div className="mb-8 space-y-2">{selectedPackage&&<><h2 className="font-display text-2xl">{selectedPackage.name}</h2><p>{selectedPackage.price} {selectedPackage.cadence}</p><p>Tell us about your project. We will review your request before confirming availability or arranging payment.</p></>}{!canRequest&&<p role="status">{packagesPending?'Loading package…':'This package is not currently available to request.'}</p>}</div>}
+        <a className="studio-contact-email" href="mailto:hello@marginstudio.co.uk">hello@marginstudio.co.uk</a>
+      </section>
+      <section className="studio-contact-fields" aria-label="Send an enquiry">
         {submitted ? (
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="max-w-4xl mx-auto bg-secondary/50 p-10 text-center rounded-[8px]"
+            className="studio-enquiry-confirmation"
           >
             <div className="w-10 h-10 mx-auto mb-5 flex items-center justify-center bg-primary">
               <Check className="w-5 h-5 text-primary-foreground" />
@@ -108,10 +112,10 @@ export default function Contact() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
             onSubmit={handleSubmit}
-            className="space-y-8"
+            className="studio-enquiry-form"
           >
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              <div className="space-y-2">
+            <div className="studio-enquiry-row">
+              <div className="studio-enquiry-field">
                 <Label htmlFor="name" className="font-mono text-xs tracking-widest uppercase text-muted-foreground">Name</Label>
                 <Input
                   id="name"
@@ -121,7 +125,7 @@ export default function Contact() {
                   className="bg-transparent rounded-none"
                 />
               </div>
-              <div className="space-y-2">
+              <div className="studio-enquiry-field">
                 <Label htmlFor="email" className="font-mono text-xs tracking-widest uppercase text-muted-foreground">Email</Label>
                 <Input
                   id="email"
@@ -134,8 +138,8 @@ export default function Contact() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              <div className="space-y-2">
+            <div className="studio-enquiry-row">
+              <div className="studio-enquiry-field">
                 <Label className="font-mono text-xs tracking-widest uppercase text-muted-foreground">Project type</Label>
                 <Select disabled={!!packageSlug} value={form.project_type} onValueChange={(v) => setForm((f) => ({ ...f, project_type: v }))}>
                   <SelectTrigger className="bg-transparent rounded-none">
@@ -148,7 +152,7 @@ export default function Contact() {
                   </SelectContent>
                 </Select>
               </div>
-              <div className="space-y-2">
+              <div className="studio-enquiry-field">
                 <Label htmlFor="budget" className="font-mono text-xs tracking-widest uppercase text-muted-foreground">Budget (optional)</Label>
                 <Input
                   id="budget"
@@ -160,7 +164,7 @@ export default function Contact() {
               </div>
             </div>
 
-            <div className="space-y-2">
+            <div className="studio-enquiry-field">
               <Label htmlFor="message" className="font-mono text-xs tracking-widest uppercase text-muted-foreground">Message</Label>
               <Textarea
                 id="message"
@@ -178,7 +182,7 @@ export default function Contact() {
             <Button
               type="submit"
               disabled={submitting||!canRequest}
-              className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-none font-mono text-xs tracking-widest uppercase px-8 py-6 disabled:opacity-60"
+              className="margin-contact-pill"
             >
               {submitting ? (
                 <><Loader2 className="w-4 h-4 mr-2 animate-spin" /> Sending</>
@@ -186,7 +190,7 @@ export default function Contact() {
             </Button>
           </motion.form>
         )}
-      </div>
+      </section>
     </div>
   );
 }
