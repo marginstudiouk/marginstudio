@@ -178,13 +178,12 @@ export default function ProductDetail() {
                     What's included
                   </p>
 
-                  <ul className="space-y-2.5">
+                  <ul className="margin-content-grid" role="list">
                     {product.included_items.map((item, i) => (
                       <li
                         key={i}
-                        className="flex items-start gap-3 text-sm font-sans text-foreground"
+                        className="font-sans"
                       >
-                        <Check className="w-3.5 h-3.5 text-primary mt-0.5 flex-shrink-0" />
                         {item}
                       </li>
                     ))}
