@@ -1,0 +1,30 @@
+/* Adapted from Rolke StudioFrame: contact/social row and contrasting legal row. */
+.margin-studio-footer.margin-footer-two-rows {
+  width:100%; padding:0; flex-shrink:0;
+  background:var(--studio-paper,#F8F7F4); color:var(--studio-ink,#191918);
+  font-family:var(--studio-mono,'JetBrains Mono',monospace);
+}
+.margin-footer-two-rows > .margin-studio-footer-links,
+.margin-footer-two-rows > .margin-studio-legal {
+  width:100%; box-sizing:border-box; margin:0;
+  padding:9px var(--studio-gutter,2.5vw); gap:8px 16px;
+  font-size:11px; line-height:1.2; font-weight:400;
+  align-items:center;
+}
+.margin-footer-two-rows > .margin-studio-footer-links {
+  display:flex; justify-content:space-between;
+}
+.margin-footer-two-rows > .margin-studio-legal {
+  display:grid; grid-template-columns:1fr auto 1fr;
+  background:var(--studio-ink,#191918); color:var(--studio-paper,#F8F7F4);
+}
+.margin-footer-two-rows .margin-studio-legal > a:last-child {justify-self:end;}
+.margin-footer-two-rows .margin-footer-socials {display:flex; flex-direction:row; flex-wrap:nowrap; gap:.45em; align-items:center;}
+.margin-footer-two-rows .margin-footer-policies {display:flex; justify-content:center; gap:8px 16px;}
+.margin-footer-two-rows a {color:inherit!important; text-decoration:none!important;}
+.margin-footer-two-rows a:focus-visible {outline:1px solid currentColor; outline-offset:3px;}
+@media(max-width:760px) {
+  .margin-footer-two-rows > .margin-studio-footer-links,
+  .margin-footer-two-rows > .margin-studio-legal {padding:10px 5vw;}
+  .margin-footer-two-rows > .margin-studio-legal {display:flex; flex-wrap:wrap; justify-content:space-between;}
+}
