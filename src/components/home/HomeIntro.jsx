@@ -110,7 +110,7 @@ export default function HomeIntro({ ready, heroImages, target, targetUrl, onFini
       {[!contracting && previous, frame].filter(Boolean).map(url => (
         <img key={url} ref={url === frame ? photo : null} className={`margin-intro-photo${url === frame && !contracting ? (url === targetUrl ? " is-rolling is-final" : " is-rolling") : ""}`} src={url} alt="" />
       ))}
-      <button type="button" className="margin-intro-skip" autoFocus onClick={onFinish}>Skip introduction</button>
+      
     </div>
   );
 }
