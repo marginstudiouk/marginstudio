@@ -82,3 +82,27 @@
   text-align: center;
   transform: none;
 }
+
+/* Enforce equal-width homepage panels */
+@media (min-width:761px) {
+  .margin-site-home.margin-home-exhibition-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .margin-site-home.margin-home-exhibition-layout > main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-content: stretch;
+    justify-items: stretch;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+  }
+
+  .margin-split-home {
+    width: 100%;
+    grid-template-columns: 50% 50%;
+    margin: 0;
+    padding: 0;
+  }
+}
