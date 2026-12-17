@@ -22,8 +22,8 @@ import AudienceJourney from './pages/AudienceJourney';
 import About from './pages/About';
 import Contact from './pages/Contact';
 import FAQ from './pages/FAQ';
-import Packages from './pages/Packages';
-import PackageDetail from './pages/PackageDetail';
+import LegacyPackage from './pages/LegacyPackage';
+
 import Account from './pages/Account';
 import Journal from './pages/Journal';
 import JournalDetail from './pages/JournalDetail';
@@ -59,8 +59,8 @@ function App() {
                 <Route path="/about" element={<About />} />
                 <Route path="/contact" element={<Contact />} />
                 <Route path="/faq" element={<FAQ />} />
-                <Route path="/packages" element={<Packages />} />
-                <Route path="/packages/:slug" element={<PackageDetail />} />
+                <Route path="/packages" element={<LegacyPackage />} />
+                <Route path="/packages/:slug" element={<LegacyPackage />} />
                 <Route path="/journal" element={<Journal />} />
                 <Route path="/journal/:slug" element={<JournalDetail />} />
                 <Route path="/privacy-policy" element={<PrivacyPolicy />} />

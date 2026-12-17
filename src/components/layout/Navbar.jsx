@@ -31,7 +31,7 @@ export default function Navbar() {
       <Link to="/" className="margin-studio-logo" aria-label="MARGIN Studio, home"><span className="margin-studio-wordmark" aria-hidden="true" /></Link>
       <nav id="margin-studio-navigation" className={`margin-studio-navigation${open ? ' is-open' : ''}`} aria-label="Main navigation">
         {links.map(([label, to]) => <Link key={to} to={to} aria-current={location.pathname === to ? 'page' : undefined} onClick={() => setOpen(false)}>{label}</Link>)}
-        {location.pathname!=='/'&&<><Link to={accountPath} onClick={()=>setOpen(false)}>{accountLabel}</Link><Link to="/cart" onClick={()=>setOpen(false)}>Cart{itemCount>0?` (${itemCount})`:''}</Link><Link to="/packages" onClick={()=>setOpen(false)}>Packages</Link><Link to="/faq" onClick={()=>setOpen(false)}>FAQ</Link></>}
+        {location.pathname!=='/'&&<><Link to={accountPath} onClick={()=>setOpen(false)}>{accountLabel}</Link><Link to="/cart" onClick={()=>setOpen(false)}>Cart{itemCount>0?` (${itemCount})`:''}</Link><Link to="/faq" onClick={()=>setOpen(false)}>FAQ</Link></>}
         {isAuthenticated && <button type="button" onClick={async () => { await signOut(); setOpen(false); navigate('/'); }}>Sign out</button>}
       </nav>
       <div className="margin-studio-controls">

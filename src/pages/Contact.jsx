@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
+import {useSearchParams} from 'react-router-dom';
+import {usePackages} from '@/lib/usePackages';
 import { Loader2, Check } from 'lucide-react';
 import { supabase } from '@/lib/supabaseClient';
 import { Button } from '@/components/ui/button';
@@ -26,7 +28,13 @@ const projectOptions = [
 ];
 
 export default function Contact() {
-  const [form, setForm] = useState({ name: '', email: '', project_type: 'other', budget: '', message: '' });
+  const [params]=useSearchParams();
+  const packageSlug=params.get('package');
+  const {data:packages=[],isPending:packagesPending,isError:packagesError}=usePackages();
+  const selectedPackage=packages.find(p=>p.slug===packageSlug);
+  const canRequest=!packageSlug||(!packagesPending&&!packagesError&&selectedPackage&&selectedPackage.availability!=='unavailable');
+  const [form, setForm] = useState({ name: '', email: '', project_type: packageSlug?'package':'other', budget: '', message: '' });
+  const [timescale,setTimescale]=useState('');
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState('');
@@ -35,21 +43,23 @@ export default function Contact() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if(!canRequest)return;
     setSubmitting(true);
     setError('');
     try {
+      const payload=selectedPackage?{...form,project_type:'package',message:`Package requested: ${selectedPackage.name} (${selectedPackage.slug})\nAdvertised price: ${selectedPackage.price} ${selectedPackage.cadence}\nPreferred timescale: ${timescale}\n\n${form.message}`} : form;
       const { error: dbError } = await supabase.from('inquiries').insert({
         name: form.name,
         email: form.email,
-        project_type: form.project_type,
+        project_type: payload.project_type,
         budget: form.budget,
-        message: form.message,
+        message: payload.message,
         status: 'new',
       });
       if (dbError) throw dbError;
 
       // Best-effort email notification. The enquiry is already saved either way.
-      supabase.functions.invoke('send-contact-email', { body: form }).catch(() => {});
+      supabase.functions.invoke('send-contact-email', { body: payload }).catch(() => {});
 
       setSubmitted(true);
     } catch (err) {
@@ -69,13 +79,14 @@ export default function Contact() {
           className="mb-14"
         >
           <h1 className="font-display text-5xl md:text-7xl tracking-wide text-foreground leading-[0.9] mb-6">
-            Contact
+            {packageSlug?'Request package':'Contact'}
           </h1>
           <p className="text-base font-sans text-muted-foreground leading-relaxed max-w-lg">
             Tell us about your book, your goals, and how you are hoping to work together. We reply to every genuine enquiry.
           </p>
         </motion.div>
 
+        {packageSlug&&!submitted&&<div className="mb-8 space-y-2">{selectedPackage&&<><h2 className="font-display text-2xl">{selectedPackage.name}</h2><p>{selectedPackage.price} {selectedPackage.cadence}</p><p>Tell us about your project. We will review your request before confirming availability or arranging payment.</p></>}{!canRequest&&<p role="status">{packagesPending?'Loading package…':'This package is not currently available to request.'}</p>}</div>}
         {submitted ? (
           <motion.div
             initial={{ opacity: 0, y: 16 }}
@@ -126,7 +137,7 @@ export default function Contact() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               <div className="space-y-2">
                 <Label className="font-mono text-xs tracking-widest uppercase text-muted-foreground">Project type</Label>
-                <Select value={form.project_type} onValueChange={(v) => setForm((f) => ({ ...f, project_type: v }))}>
+                <Select disabled={!!packageSlug} value={form.project_type} onValueChange={(v) => setForm((f) => ({ ...f, project_type: v }))}>
                   <SelectTrigger className="bg-transparent rounded-none">
                     <SelectValue placeholder="Select a project type" />
                   </SelectTrigger>
@@ -161,11 +172,12 @@ export default function Contact() {
               />
             </div>
 
+            {packageSlug&&<label className="block space-y-2"><span>Preferred timescale</span><Input required value={timescale} onChange={e=>setTimescale(e.target.value)}/></label>}
             {error && <p className="text-sm font-sans text-destructive">{error}</p>}
 
             <Button
               type="submit"
-              disabled={submitting}
+              disabled={submitting||!canRequest}
               className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-none font-mono text-xs tracking-widest uppercase px-8 py-6 disabled:opacity-60"
             >
               {submitting ? (

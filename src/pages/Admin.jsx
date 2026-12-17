@@ -6,6 +6,7 @@ import SubscribersList from '@/components/admin/SubscribersList';
 import PortfolioForm, { PortfolioList } from '@/components/admin/PortfolioForm';
 import CustomersList from '@/components/admin/CustomersList';
 import InviteAdmin from '@/components/admin/InviteAdmin';
+import PackagesAdmin from '@/components/admin/PackagesAdmin';
 
 export default function Admin() {
   const [tab, setTab] = useState('products');
@@ -35,9 +36,10 @@ export default function Admin() {
           <p className="text-sm font-sans text-muted-foreground">Add products and journal posts.</p>
         </motion.div>
 
-        <div className="flex gap-8 mb-10">
+        <div className="flex flex-wrap gap-8 mb-10">
           {[
             { id: 'products', label: 'Products' },
+            { id: 'packages', label: 'Packages' },
             { id: 'posts', label: 'Journal posts' },
             { id: 'portfolio', label: 'Portfolio' },
             { id: 'customers', label: 'Customers' },
@@ -56,7 +58,9 @@ export default function Admin() {
           ))}
         </div>
 
-        {tab === 'subscribers' ? (
+        {tab === 'packages' ? (
+          <PackagesAdmin />
+        ) : tab === 'subscribers' ? (
           <div className="max-w-2xl">
             <p className="font-mono text-xs tracking-widest uppercase text-muted-foreground mb-5">
               Newsletter subscribers

@@ -4,7 +4,7 @@ import ServiceExamples from '@/components/case-studies/ServiceExamples';
 import {useQuery} from '@tanstack/react-query';
 import {supabase} from '@/lib/supabaseClient';
 import {services} from '@/lib/servicesData';
-import {packages} from '@/lib/packagesData';
+import {usePackages} from '@/lib/usePackages';
 import './audience-journey.css';
 const desktopQuery='(min-width:761px) and (min-height:541px)';
 const motionQuery='(prefers-reduced-motion: reduce)';
@@ -19,19 +19,21 @@ const bySlug=new Map(services.map(s=>[s.slug,s]));
 const productPrice=p=>p.sold_out?'Sold out':p.is_free?'Free':Array.isArray(p.variants)&&p.variants.length?'From £'+Math.min(...p.variants.map(v=>Number(v.price)||0)):'£'+p.price;
 export default function AudienceJourney({audience='authors'}){
  const config=audiences[audience];
+ const {data:packages=[],isError:packageError}=usePackages();
  const {data:products=[],isError,isLoading}=useQuery({queryKey:['products'],queryFn:async()=>{const {data,error}=await supabase.from('products').select('*').order('created_at',{ascending:false});if(error)throw error;return data||[];},enabled:audience==='authors'});
  useEffect(()=>{const previous=document.title;const meta=document.querySelector('meta[name="description"]');const old=meta?.content;if(meta)meta.content=introductions[audience].lead+" "+introductions[audience].copy;document.title=`${config.title} | Publishing, design and marketing services | MARGIN Studio`;return()=>{document.title=previous;if(meta)meta.content=old||"";};},[config.title,audience]);
  const stages=config.slugs.map(slug=>{const s=bySlug.get(slug);return {name:s.name,copy:s.shortDescription,image:s.image,to:`/services/${slug}`,cta:'Explore service',service:s};});
+ stages.push(...packages.filter(p=>p.audiences.includes(audience)).map(p=>({name:p.name,copy:p.description,price:`${p.price} ${p.cadence}`,image:p.image_url||bySlug.get(p.service_slug)?.image,to:`/contact?package=${encodeURIComponent(p.slug)}`,cta:'Request package',package:p})));
  if(audience==='authors'){
-  stages.push(...packages.map(p=>({name:p.name,copy:p.description,price:`${p.price} ${p.cadence}`,image:bySlug.get(p.service.slug)?.image,to:`/packages/${p.slug}`,cta:'View package'})));
+
   stages.push(...products.filter(p=>p.slug&&!p.is_free).map(p=>({name:p.name,copy:p.short_description,price:productPrice(p),image:p.cover_image_url,to:`/product/${p.slug}`,cta:'View product',product:true})));
   stages.push(...products.filter(p=>p.is_free&&p.slug).map(p=>({name:p.name,copy:p.short_description,price:'Free',image:p.cover_image_url,to:'/resources',cta:'View resources',product:true})));
   if(isLoading||isError||!products.some(p=>!p.is_free)) stages.push({name:'Shop',copy:'Structured systems, kits, and templates built to help authors market their books with clarity and consistency.',to:'/shop',cta:'Browse shop'});
   if(isLoading||isError||!products.some(p=>p.is_free)) stages.push({name:'Resources',copy:'A small library of free tools, templates, and guides for authors.',to:'/resources',cta:'Explore resources'});
  }
- return <Journey key={audience} stages={stages} title={config.title} intro={introductions[audience]}/>;
+ return <Journey key={audience} stages={stages} title={config.title} intro={introductions[audience]} packageError={packageError}/>;
 }
-function Journey({stages:items,title,intro}){
+function Journey({stages:items,title,intro,packageError}){
   const stages=[{name:intro.heading,intro:true},...items];
   const previews=items.filter(s=>s.service);
   const {search}=useLocation();
@@ -110,9 +112,10 @@ function Journey({stages:items,title,intro}){
   },[stages.length]);
 
   useEffect(()=>{
-    const slug=new URLSearchParams(search).get('service');
-    if(!slug)return;
-    const index=stages.findIndex(stage=>stage.service?.slug===slug);
+    const params=new URLSearchParams(search);
+    const slug=params.get('service'), pkg=params.get('package');
+    if(!slug&&!pkg)return;
+    const index=stages.findIndex(stage=>pkg?stage.package?.slug===pkg:stage.service?.slug===slug);
     if(index<0)return;
     const frame=requestAnimationFrame(()=>{
       const el=track.current,target=screens.current[index];
@@ -122,7 +125,7 @@ function Journey({stages:items,title,intro}){
       setActive(index);
     });
     return()=>cancelAnimationFrame(frame);
-  },[search]);
+  },[search,stages.length]);
 
   function keyboard(event){
     if(!window.matchMedia(desktopQuery).matches)return;
@@ -140,16 +143,16 @@ function Journey({stages:items,title,intro}){
         {stages.map((stage,i)=><section key={`${stage.to}-${stage.name}`} ref={el=>{screens.current[i]=el;}} id={`studio-stage-${i}`} className={`rolke-journey-screen${active===i?' is-active':''}`} tabIndex={-1} aria-labelledby={`rolke-journey-title-${i}`}>
           {stage.intro?<>
             <div className="rolke-journey-copy-half"><div className="rolke-journey-copy">
-              <h1 id={`rolke-journey-title-${i}`}>{intro.heading}</h1><p>{intro.lead}</p><p>{intro.copy}</p><Link className="rolke-journey-cta" to="/contact">Get in touch</Link>
+              <h1 id={`rolke-journey-title-${i}`}>{intro.heading}</h1><p>{intro.lead}</p><p>{intro.copy}</p>{packageError&&<p role="status">Current packages are temporarily unavailable. Please contact us for details.</p>}<Link className="rolke-journey-cta" to="/contact">Get in touch</Link>
             </div></div>
             <div className="margin-preview" onMouseEnter={()=>setPaused(true)} onMouseLeave={()=>setPaused(false)} onFocus={()=>setPaused(true)} onBlur={()=>setPaused(false)}>
               {previews.map((p,j)=><button key={p.name} type="button" className={`margin-preview-slide${j===preview?' is-current':''}`} tabIndex={j===preview?0:-1} aria-hidden={j!==preview} onClick={()=>goTo(stages.indexOf(p),true)}><img src={p.image} alt=""/><span>{p.name}</span></button>)}
             </div>
           </>:<>
-            <div className="rolke-journey-copy-half">{stage.service?<ServiceCopy stage={stage} index={i}/>:<div className="rolke-journey-copy">
+            <div className="rolke-journey-copy-half">{stage.service?<ServiceCopy stage={stage} index={i} packages={stages.filter(p=>p.package?.service_slug===stage.service.slug)} onPackage={p=>goTo(stages.indexOf(p),true)}/>:stage.package?<PackageCopy stage={stage} index={i}/>:<div className="rolke-journey-copy">
               <h2 id={`rolke-journey-title-${i}`}>{stage.name}</h2><p>{stage.copy}</p>{stage.price&&<p>{stage.price}</p>}<Link className="rolke-journey-cta" to={stage.to}>{stage.cta}</Link>
             </div>}</div>
-            {stage.service?<ServiceExamples service={stage.service}/>:<Link className={`rolke-journey-word-half margin-journey-image${stage.product?' is-product':''}`} to={stage.to} aria-label={stage.name}>{stage.image?<img src={stage.image} alt={stage.name} loading="lazy"/>:<span>{stage.name}</span>}</Link>}
+            {stage.service?<ServiceExamples service={stage.service}/>:stage.package?<div className="rolke-journey-word-half margin-journey-image">{stage.image?<img src={stage.image} alt={stage.name} loading="lazy"/>:null}</div>:<Link className={`rolke-journey-word-half margin-journey-image${stage.product?' is-product':''}`} to={stage.to} aria-label={stage.name}>{stage.image?<img src={stage.image} alt={stage.name} loading="lazy"/>:<span>{stage.name}</span>}</Link>}
           </>}
           {i>0&&<button className="margin-journey-prev" type="button" onClick={()=>goTo(i-1,true)}>PREVIOUS</button>}
           <button className="margin-journey-next" type="button" onClick={()=>goTo((i+1)%stages.length,true)}>{i===stages.length-1?'BACK TO START':'NEXT'}</button>
@@ -159,12 +162,17 @@ function Journey({stages:items,title,intro}){
   </div>;
 }
 
-function ServiceCopy({stage,index}){
+function ServiceCopy({stage,index,packages,onPackage}){
   const detail=useRef(null);
   const s=stage.service;
   function explore(){detail.current?.scrollIntoView({block:'start',inline:'nearest',behavior:window.matchMedia(motionQuery).matches?'auto':'smooth'});detail.current?.focus({preventScroll:true});}
   return <div className="margin-service-copy">
     <div className="rolke-journey-copy margin-service-introduction"><h2 id={`rolke-journey-title-${index}`}>{stage.name}</h2><p>{stage.copy}</p><button type="button" className="rolke-journey-cta" onClick={explore}>Explore service</button></div>
-    <div ref={detail} tabIndex={-1} className="margin-service-long-copy"><h3>{s.name}</h3><p>{s.overview}</p>{s.process?.map(p=><section key={p.step}><h3>{p.step}</h3><p>{p.detail}</p></section>)}<h3>What you get</h3><p>{s.deliverables?.join(' · ')}</p><Link className="rolke-journey-cta" to="/contact">Get in touch</Link>{s.related&&<Link className="rolke-journey-cta" to={s.related.path}>{s.related.label}</Link>}</div>
+    <div ref={detail} tabIndex={-1} className="margin-service-long-copy"><h3>{s.name}</h3><p>{s.overview}</p>{s.process?.map(p=><section key={p.step}><h3>{p.step}</h3><p>{p.detail}</p></section>)}<h3>What you get</h3><p>{s.deliverables?.join(' · ')}</p><Link className="rolke-journey-cta" to="/contact">Get in touch</Link>{packages.map(p=><button key={p.package.slug} type="button" className="rolke-journey-cta" onClick={()=>onPackage(p)}>{p.name} · {p.price}</button>)}{s.related&&s.related.kind!=='package'&&<Link className="rolke-journey-cta" to={s.related.path}>{s.related.label}</Link>}</div>
   </div>;
+}
+
+function PackageCopy({stage,index}){
+ const p=stage.package;
+ return <div className="margin-service-copy"><div className="rolke-journey-copy margin-service-introduction"><h2 id={`rolke-journey-title-${index}`}>{p.name}</h2><p>{p.description}</p><p>{stage.price}</p>{p.availability==='limited'&&<p>Limited availability</p>}{p.availability==='unavailable'?<p>Currently unavailable</p>:<Link className="rolke-journey-cta" to={stage.to}>Request package</Link>}</div><div className="margin-service-long-copy"><h3>What's included</h3><ul className="space-y-2">{p.includes.map((item,i)=><li key={i}>{item}</li>)}</ul>{p.who_for&&<section><h3>Who it's for</h3><p>{p.who_for}</p></section>}{p.exclusions&&<section><h3>Exclusions</h3><p>{p.exclusions}</p></section>}{p.timescale&&<section><h3>Timescale</h3><p>{p.timescale}</p></section>}{p.note&&<p>{p.note}</p>}{p.availability!=='unavailable'&&<Link className="rolke-journey-cta" to={stage.to}>Request package</Link>}</div></div>;
 }
