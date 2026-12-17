@@ -1,0 +1,17 @@
+/* Adapt the existing Rolke project gallery and split viewport; purchasing controls remain visible and scrollable. */
+.margin-product-view .margin-product-info {color:var(--studio-indigo);background:var(--studio-citron);display:flex;flex-direction:column;padding:clamp(76px,11dvh,110px) 8.5% 24px;gap:16px;}
+.margin-product-view .margin-product-scroll {flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;display:flex;flex-direction:column;gap:22px;padding:0 8px 12px 0;}
+.margin-product-view .margin-product-title {font:400 clamp(28px,4vw,58px)/1.04 var(--studio-display);letter-spacing:-.035em;margin:0 0 12px;color:inherit;}
+.margin-product-view .margin-product-info :is(.text-foreground,.text-primary,.text-muted-foreground) {color:inherit;}
+.margin-product-view .margin-product-positioning p {font-style:normal;}
+.margin-product-view .margin-product-info .bg-secondary\/50 {background:transparent;padding:0;}
+.margin-product-view .margin-product-info :is(button,a).bg-primary {background:var(--studio-indigo);color:var(--studio-citron);border:1px solid var(--studio-indigo);border-radius:999px;width:auto;align-self:flex-start;padding:12px 24px;}
+.margin-product-view .margin-product-info :is(button,a).bg-primary:hover:not(:disabled) {background:transparent;color:var(--studio-indigo);}
+.margin-product-view .margin-product-info button.bg-primary\/10 {background:transparent;border:1px solid currentColor;border-radius:999px;padding:12px 24px;width:auto;}
+.margin-product-view .margin-product-info :is(button,input):focus-visible {outline:2px solid var(--studio-indigo);outline-offset:2px;}
+.margin-product-view .margin-product-info input {color:var(--studio-indigo);background:var(--studio-paper);border-color:var(--studio-indigo);}
+.margin-product-view .margin-product-bottom {flex:none;display:flex;justify-content:flex-start;font:12px var(--studio-mono);}
+.margin-product-view .margin-product-bottom button {background:transparent;border:0;padding:4px 0;}
+.margin-product-view .margin-product-image-empty {position:absolute;inset:0;display:grid;place-items:center;font:400 32px var(--studio-display);text-align:center;pointer-events:none;}
+.margin-product-view.is-wide .margin-product-info {visibility:hidden;}
+@media(max-width:760px),(max-height:540px){.margin-product-view .margin-product-info {padding:32px 6vw 24px;}.margin-product-view .margin-product-scroll {overflow:visible;}.margin-product-view .margin-product-title {font-size:clamp(28px,7vw,48px);}.margin-product-view.is-wide .margin-product-info {display:none;}}
