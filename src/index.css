@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400..700&family=Karla:ital,wght@0,200..800;1,200..800&family=Young+Serif&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400..700&family=Karla:ital,wght@0,200..800;1,200..800&display=swap');
 
 
 @tailwind base;
@@ -13,12 +13,12 @@
     --studio-ink: #191918;
     --studio-indigo: #302B80;
     --studio-citron: #D6DA72;
-    --studio-display: 'Young Serif', Georgia, serif;
+    --studio-display: 'new-spirit', Georgia, serif;
     --studio-body: 'Karla', Arial, sans-serif;
     --studio-mono: 'JetBrains Mono', monospace;
     --studio-gutter: 2.5vw;
 
-    --font-display: 'Young Serif', Georgia, serif;
+    --font-display: 'new-spirit', Georgia, serif;
     --font-sans: 'Karla', Arial, sans-serif;
     --font-mono: 'JetBrains Mono', monospace;
 
@@ -121,4 +121,15 @@ body::after {
   body.pencil-cursor-active * {
     cursor: none !important;
   }
+}
+
+
+/* MARGIN display typography refinement */
+h1, h2, h3, h4,
+.font-display,
+.margin-home-proposition {
+    font-weight: 400;
+    font-synthesis: none;
+    font-kerning: normal;
+    letter-spacing: -0.035em;
 }
