@@ -125,6 +125,7 @@ function Journey({stages:items,title,intro,packageError}){
           {stage.intro?<>
             <div className="rolke-journey-copy-half"><div className="rolke-journey-copy">
               <h1 id={`rolke-journey-title-${i}`}>{intro.heading}</h1><p>{intro.lead}</p><p>{intro.copy}</p>
+    <div className="margin-intro-actions"><button type="button" className="rolke-journey-cta" onClick={()=>goTo(1,true)}>Explore services</button>
     {title === 'Authors' && stages.some(stage => stage.package) && (
       <button
         type="button"
@@ -136,10 +137,10 @@ function Journey({stages:items,title,intro,packageError}){
         View packages
       </button>
     )}
-    {packageError&&<p role="status">Current packages are temporarily unavailable. Please contact us for details.</p>}<Link className="rolke-journey-cta" to="/contact">Get in touch</Link>
+    {packageError&&<p role="status">Current packages are temporarily unavailable. Please contact us for details.</p>}<Link className="rolke-journey-cta" to="/contact">Get in touch</Link></div>
             </div></div>
             <div className="margin-preview" onMouseEnter={()=>setPaused(true)} onMouseLeave={()=>setPaused(false)} onFocus={()=>setPaused(true)} onBlur={()=>setPaused(false)}>
-              {previews.map((p,j)=><button key={p.name} type="button" className={`margin-preview-slide${j===preview?' is-current':''}`} tabIndex={j===preview?0:-1} aria-hidden={j!==preview} onClick={()=>goTo(stages.indexOf(p),true)}><img src={p.image} alt=""/><span>{p.name}</span></button>)}
+              {previews.map((p,j)=><button key={p.name} type="button" className={`margin-preview-slide${j===preview?' is-current':''}`} aria-label={`Explore ${p.name}`} tabIndex={j===preview?0:-1} aria-hidden={j!==preview} onClick={()=>goTo(stages.indexOf(p),true)}><img src={p.image} alt=""/></button>)}
             </div>
           </>:<>
             <div className="rolke-journey-copy-half">{stage.service?<ServiceCopy stage={stage} index={i} packages={stages.filter(p=>p.package?.service_slug===stage.service.slug)} onPackage={p=>goTo(stages.indexOf(p),true)}/>:stage.package?<PackageCopy stage={stage} index={i}/>:<div className="rolke-journey-copy">

@@ -228,3 +228,20 @@ h1, h2, h3, h4,
     }
 }
 /* End MARGIN shared equal-weight content grids */
+
+.margin-intro-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.margin-intro-actions .rolke-journey-cta {
+  margin: 0;
+}
+
+.margin-intro-actions [role="status"] {
+  flex-basis: 100%;
+}
