@@ -1,5 +1,69 @@
 {
   "rewrites": [
-    { "source": "/((?!images/|assets/).*)", "destination": "/index.html" }
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/sitemap"
+    },
+    {
+      "source": "/((?!images/|assets/|api/|robots\\.txt|sitemap\\.xml).*)",
+      "destination": "/index.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/services",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/packages",
+      "destination": "/authors",
+      "permanent": true
+    },
+    {
+      "source": "/services/branding",
+      "destination": "/authors?service=branding",
+      "permanent": true
+    },
+    {
+      "source": "/services/campaigns",
+      "destination": "/authors?service=campaigns",
+      "permanent": true
+    },
+    {
+      "source": "/services/social-media",
+      "destination": "/authors?service=social-media",
+      "permanent": true
+    },
+    {
+      "source": "/services/email-marketing",
+      "destination": "/authors?service=email-marketing",
+      "permanent": true
+    },
+    {
+      "source": "/services/book-covers",
+      "destination": "/authors?service=book-covers",
+      "permanent": true
+    },
+    {
+      "source": "/services/websites",
+      "destination": "/authors?service=websites",
+      "permanent": true
+    },
+    {
+      "source": "/services/editing-proofreading",
+      "destination": "/authors?service=editing-proofreading",
+      "permanent": true
+    },
+    {
+      "source": "/services/typesetting-layout",
+      "destination": "/authors?service=typesetting-layout",
+      "permanent": true
+    },
+    {
+      "source": "/services/publishing-platform-support",
+      "destination": "/authors?service=publishing-platform-support",
+      "permanent": true
+    }
   ]
 }

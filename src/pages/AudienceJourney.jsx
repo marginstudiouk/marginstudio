@@ -21,7 +21,7 @@ export default function AudienceJourney({audience='authors'}){
  const config=audiences[audience];
  const {data:packages=[],isError:packageError}=usePackages();
  const {data:products=[],isError,isLoading}=useQuery({queryKey:['products'],queryFn:async()=>{const {data,error}=await supabase.from('products').select('*').order('created_at',{ascending:false});if(error)throw error;return data||[];},enabled:audience==='authors'});
- useEffect(()=>{const previous=document.title;const meta=document.querySelector('meta[name="description"]');const old=meta?.content;if(meta)meta.content=introductions[audience].lead+" "+introductions[audience].copy;document.title=`${config.title} | Publishing, design and marketing services | MARGIN Studio`;return()=>{document.title=previous;if(meta)meta.content=old||"";};},[config.title,audience]);
+
  const stages=config.slugs.map(slug=>{const s=bySlug.get(slug);return {name:s.name,copy:s.shortDescription,image:s.image,to:`/services/${slug}`,cta:'Explore service',service:s};});
  stages.push(...packages.filter(p=>p.audiences.includes(audience)).map(p=>({name:p.name,copy:p.description,price:`${p.price} ${p.cadence}`,image:p.image_url||bySlug.get(p.service_slug)?.image,to:`/contact?package=${encodeURIComponent(p.slug)}`,cta:'Request package',package:p})));
  if(audience==='authors'){
@@ -162,7 +162,7 @@ function ServiceCopy({stage,index,packages,onPackage}){
   function explore(){detail.current?.scrollIntoView({block:'start',inline:'nearest',behavior:window.matchMedia(motionQuery).matches?'auto':'smooth'});detail.current?.focus({preventScroll:true});}
   return <div className="margin-service-copy">
     <div className="rolke-journey-copy margin-service-introduction"><h2 id={`rolke-journey-title-${index}`}>{stage.name}</h2><p>{stage.copy}</p><button type="button" className="rolke-journey-cta" onClick={explore}>Explore service</button></div>
-    <div ref={detail} tabIndex={-1} className="margin-service-long-copy"><h3>{s.name}</h3><p>{s.overview}</p>{s.process?.map(p=><section key={p.step}><h3>{p.step}</h3><p>{p.detail}</p></section>)}<h3>What you get</h3><ul className="margin-content-grid" role="list">{s.deliverables?.map((item,i)=><li key={i}>{item}</li>)}</ul><Link className="rolke-journey-cta" to="/contact">Get in touch</Link>{packages.map(p=><button key={p.package.slug} type="button" className="rolke-journey-cta" onClick={()=>onPackage(p)}>{p.name} · {p.price}</button>)}{s.related&&s.related.kind!=='package'&&<Link className="rolke-journey-cta" to={s.related.path}>{s.related.label}</Link>}</div>
+    <div ref={detail} tabIndex={-1} className="margin-service-long-copy"><h3>{s.name}</h3><p>{s.overview}</p>{!!s.process?.length&&<div className="margin-process-grid">{s.process.map(p=><section key={p.step}><h3>{p.step}</h3><p>{p.detail}</p></section>)}</div>}<h3>What you get</h3><ul className="margin-content-grid" role="list">{s.deliverables?.map((item,i)=><li key={i}>{item}</li>)}</ul><Link className="rolke-journey-cta" to="/contact">Get in touch</Link>{packages.map(p=><button key={p.package.slug} type="button" className="rolke-journey-cta" onClick={()=>onPackage(p)}>{p.name} · {p.price}</button>)}{s.related&&s.related.kind!=='package'&&<Link className="rolke-journey-cta" to={s.related.path}>{s.related.label}</Link>}</div>
   </div>;
 }
 

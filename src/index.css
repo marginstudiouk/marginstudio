@@ -245,3 +245,11 @@ h1, h2, h3, h4,
 .margin-intro-actions [role="status"] {
   flex-basis: 100%;
 }
+
+/* MARGIN process grid */
+.margin-service-long-copy .margin-process-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3dvh,34px) clamp(18px,2vw,36px);text-align:center;width:100%;margin:24px 0 32px;align-items:start}
+.margin-service-long-copy .margin-process-grid>section{grid-column:span 2;min-width:0;margin:0;padding:0;border:0;background:transparent;text-align:center}
+.margin-service-long-copy .margin-process-grid>section:last-child:nth-child(odd){grid-column:2/span 2}
+.margin-service-long-copy .margin-process-grid>section h3{margin:0 0 10px}
+.margin-service-long-copy .margin-process-grid>section p{margin:0;max-width:none}
+@media(max-width:600px){.margin-service-long-copy .margin-process-grid{grid-template-columns:minmax(0,1fr)}.margin-service-long-copy .margin-process-grid>section,.margin-service-long-copy .margin-process-grid>section:last-child:nth-child(odd){grid-column:1}}
