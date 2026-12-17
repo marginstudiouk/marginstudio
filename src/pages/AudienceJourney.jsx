@@ -143,7 +143,19 @@ function Journey({stages:items,title,intro,packageError}){
         {stages.map((stage,i)=><section key={`${stage.to}-${stage.name}`} ref={el=>{screens.current[i]=el;}} id={`studio-stage-${i}`} className={`rolke-journey-screen${active===i?' is-active':''}`} tabIndex={-1} aria-labelledby={`rolke-journey-title-${i}`}>
           {stage.intro?<>
             <div className="rolke-journey-copy-half"><div className="rolke-journey-copy">
-              <h1 id={`rolke-journey-title-${i}`}>{intro.heading}</h1><p>{intro.lead}</p><p>{intro.copy}</p>{packageError&&<p role="status">Current packages are temporarily unavailable. Please contact us for details.</p>}<Link className="rolke-journey-cta" to="/contact">Get in touch</Link>
+              <h1 id={`rolke-journey-title-${i}`}>{intro.heading}</h1><p>{intro.lead}</p><p>{intro.copy}</p>
+    {title === 'Authors' && stages.some(stage => stage.package) && (
+      <button
+        type="button"
+        className="rolke-journey-cta"
+        onClick={() => goTo(
+          stages.findIndex(stage => stage.package), true
+        )}
+      >
+        View packages
+      </button>
+    )}
+    {packageError&&<p role="status">Current packages are temporarily unavailable. Please contact us for details.</p>}<Link className="rolke-journey-cta" to="/contact">Get in touch</Link>
             </div></div>
             <div className="margin-preview" onMouseEnter={()=>setPaused(true)} onMouseLeave={()=>setPaused(false)} onFocus={()=>setPaused(true)} onBlur={()=>setPaused(false)}>
               {previews.map((p,j)=><button key={p.name} type="button" className={`margin-preview-slide${j===preview?' is-current':''}`} tabIndex={j===preview?0:-1} aria-hidden={j!==preview} onClick={()=>goTo(stages.indexOf(p),true)}><img src={p.image} alt=""/><span>{p.name}</span></button>)}
